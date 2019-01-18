@@ -2,7 +2,7 @@
 * osoc website (artwork) 
 ##Hoe werkt het?
 
-* [CultURIze_Set-up](https://github.com/PACKED-vzw/CultURIze/wiki/Home/CultURIze_Set-up)
+* [CultURIze_Set-up](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze_Set-up)
 ## Hoe begin ik er eraan?
 * stap-voor-stap handleiding opzetten cultURIze workflow
 * installatie instructies CultURIze app
