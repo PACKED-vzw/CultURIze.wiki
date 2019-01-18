@@ -1,7 +1,6 @@
 ## Wat is cultURIze?
 * osoc website (artwork) 
-##Hoe werkt het?
-
+## Hoe werkt het?
 * [CultURIze_Set-up](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze_Set-up)
 ## Hoe begin ik er eraan?
 * stap-voor-stap handleiding opzetten cultURIze workflow
