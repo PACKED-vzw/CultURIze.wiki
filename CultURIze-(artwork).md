@@ -1,6 +1,6 @@
 ### The beauty of linked data
 Culturize is a tool for museum administrators to gather and share information about their collection in a sustainable way.
-![](https://github.com/PACKED-vzw/CultURIze/blob/master/static/assets/illu-1.png)
+![beauty of linked data](https://github.com/PACKED-vzw/CultURIze/blob/master/static/assets/illu-1.png)
 ### Who needs Culturize?
 Administrators and managers of small or medium collections of cultural heritage.
 illustratie
