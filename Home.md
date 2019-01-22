@@ -1,5 +1,9 @@
 ## What is cultURIze?
-A method that enables collection administrators to identify [each piece of their collection persistenly on the web](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-(artwork)).
+A way to enable collection administrators to [identify collection items on the web](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-(artwork)).
+
+## Who needs CultURIze?
+Registrars, curators and managers of small or medium cultural heritage collections.
+
 ## How does it work?
 CultURIze uses [four tools](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Set-up): A spreadsheet, an app for making a server configuration file, a Github repo, and an Apache server.
 ## Where do I start?
