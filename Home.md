@@ -5,7 +5,12 @@ A way to enable collection administrators to [identify collection items on the w
 [Registrars, curators and managers](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Audience) of small or medium cultural heritage collections.
 
 ## How does it work?
-CultURIze is [four-step process](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Idea) to create a persistent URI for a collection item on the web: uses [four tools]: A spreadsheet, an app for making a server configuration file, a Github repo, and an Apache server.
+CultURIze is [four-step process](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Idea) to create a persistent URI for a collection item on the web: uses [four tools]: 
+1. Record persistent URI's and the corresponding webresources in a spreadsheet
+2. Turn the spreadsheet in a server configuration file
+3. Upload the file to a code sharing platform and use this platform to...
+4. periodically update your webserver to activate the persistent URI's.
+
 ## Where do I start?
 * Stap-voor-stap handleiding voor het opzetten van de cultURIze workflow
 * Installatie instructies CultURIze app
