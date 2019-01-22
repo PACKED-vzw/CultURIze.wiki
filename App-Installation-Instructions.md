@@ -1,8 +1,8 @@
-#Windows#
+# Windows #
 (Windows installer instructies)
 
-#Linux/Mac#
-## Introduction##
+# Linux/Mac #
+## Introductionb##
 
 This file contains instruction for whoever wants to setup a fork of this project and distribute it to others.
 https://github.com/PACKED-vzw/CultURIze/wiki
