@@ -12,9 +12,14 @@ CultURIze is [four-step process](https://github.com/PACKED-vzw/CultURIze/wiki/Cu
 4. periodically update your webserver to activate the persistent URI's.
 
 ## Where do I start?
-* Stap-voor-stap handleiding voor het opzetten van de cultURIze workflow
-* Installatie instructies CultURIze app
-* CultURIze app Tutorial (pdf) 
+Setting up and running a CultURIze workflows takes six steps: 
+1. Define the domain and numbering scheme for your persistent URIs.
+2. Set up an Apache webserver.
+3. Set up a Github repository and link it to your webserver.
+4. Record the persistent URI’s in  a spreadsheet. Archive this spreadsheet in your organisation and use this document to maintain persistent URI’s for your organisation.
+5. Download the desktop application and use it to turn your spreadsheet in an htaccess file and push it to your Github repository. The repo will automatically update the URI’s on the webserver.
+6. Repeat step 4 and 5 every time you add a persistent URI or change a URL.
+ 
 ## How can I contribute?
 * Govenance model project
 * coding style
