@@ -1,5 +1,5 @@
 ## What is cultURIze?
-A way to enable collection administrators to [identify collection items on the web](https://github.com/PACKED-vzw/CultURIze/blob/master/LICENSE).
+A way to enable collection administrators to [identify collection items on the web](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Idea).
 
 ## Who needs CultURIze?
 [Registrars, curators and managers](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Audience) of small or medium cultural heritage collections.
