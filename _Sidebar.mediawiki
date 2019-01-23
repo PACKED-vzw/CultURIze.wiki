@@ -1,7 +1,7 @@
 ====CultURIze====
-: [/PACKED-vzw/CultURIze/About-Culturize About]
-: [/PACKED-vzw/CultURIze/Culturize-Audiens Audience]
-: [/PACKED-vzw/CultURIze/Culturize-Idea Idea]
+: [/PACKED-vzw/CultURIze/About-CultURIze About]
+: [/PACKED-vzw/CultURIze/CultURIze-Audience Audience]
+: [/PACKED-vzw/CultURIze/CultURIze-Idea Idea]
 ====Tutorials====
 : [/PACKED-vzw/CultURIze/Define-a-Persistent-URI-Scheme Defining a Persistent URI Scheme]
 : [/PACKED-vzw/CultURIze/Set-Up-a-Webserver Setting Up a Webserver]
