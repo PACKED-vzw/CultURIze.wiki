@@ -8,7 +8,7 @@ heritage collections.
 With our desktop application you have control over the entire work-chain. Control does not
 mean you have to do everything yourself ! You can decide to outsource any step of the
 process if you prefer to delegate. Here is a step by step guide on how to use the ‘culturize’
-tool and more infomation about each of the 4 steps componant.
+tool and more infomation about each of the 4 steps component.
 ### STEP 1:
 Install the program on your computer and open it. You should now see the login screen. If
 you already have a GitHub account, click on “Sign-in” to login and continue, else, click on
