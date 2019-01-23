@@ -9,7 +9,7 @@ A way to help collection administrators [persistently identify collection items 
 ## How does it work?
 CultURIze is a [four-step process](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Idea) to create a persistent URI for a collection item:(1) record the persistent URI and the corresponding webresource in a spreadsheet, (2) turn the spreadsheet into a server configuration file, (3) upload the file to a code sharing repository and (4) use it to periodically update your webserver and activate the persistent URI.
 
-
+Depending on the IT-resources available, collection administrators may choose to execute the full process themselves or hire an external expert to cover one or more steps.
 
 ## Where do I start?
 Setting up and running a CultURIze workflow takes six steps: 
