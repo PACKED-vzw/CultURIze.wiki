@@ -10,5 +10,6 @@ And selecting your account name in the list.
 
 This will take about a minute to complete. Your account now has a copy of the CultURIze code repository. 
 
+Now you can follow the instructions on [this](https://github.com/PACKED-vzw/CultURIze/wiki/App-Installation-Instructions) page to 
  
 * Using Circle CI to automate updating a .htaccess file
