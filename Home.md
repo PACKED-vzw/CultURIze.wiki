@@ -1,7 +1,7 @@
 ![CulturizeLogo](https://github.com/PACKED-vzw/CultURIze/blob/master/static/assets/logo-culturize-klein.png)
 
 ## What is cultURIze?
-A way to enable collection administrators [persistently identify collection items on the web](https://github.com/PACKED-vzw/CultURIze/wiki/About-CultURIze).
+A way to help collection administrators [persistently identify collection items on the web](https://github.com/PACKED-vzw/CultURIze/wiki/About-CultURIze).
 
 ## Who needs CultURIze?
 [Registrars, curators and managers](https://github.com/PACKED-vzw/CultURIze/wiki/CultURIze-Audience) of small or medium cultural heritage collections.
