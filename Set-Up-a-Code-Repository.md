@@ -1,5 +1,6 @@
 (coming soon)
 * Using Github as a CultURIze code repository
+
 Although using other code repositories like BitBucket is possible we will use GitHub in our examples.
 
 You will need to create an account at Github.com. You can do so [here](https://github.com/join)
