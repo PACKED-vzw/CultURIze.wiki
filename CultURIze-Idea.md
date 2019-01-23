@@ -1,6 +1,4 @@
-# The 4 Components
-## General
-Culturize exists out of 4 different components. These components being:
+A Culturize workflow usually has 4 different components:
 1. The CSV-file in which links between the PIDs and the URLs.
 2. The tool made during Osoc18 that converts the CSV-file to htaccess files and interacts with
 GitHub.
