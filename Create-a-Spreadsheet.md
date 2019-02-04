@@ -1,4 +1,4 @@
-(work-in-progress page)
+**(this page is work-in-progress)**
 
 How to make a CultURIze spreadsheet:
 1. CSV format
