@@ -28,7 +28,7 @@ which the htaccess-files should be pushed.
 #### Vocabulary:
 **- CSV file path**
 
-This is the path to the CSV file (= excel file) that should be converted.
+This is the path to the CSV-format file (= excel/spreadsheet file) that should be converted.
 
 **- Subdirectory**
 
@@ -38,7 +38,17 @@ program. We highly recommend configuring a default path, at least to the level o
 museum. Also, writing a new htaccess-file to a subdirectory will override an older htaccess-
 file if present. This means that selecting an appropriate subdirectory is very important.
 
-- **Push the changes to**
+The subdirectory appears in the persistent URI like this: `http://domainnameofserver/subdirectory/.../documenttype/PID`
+
+You can also create a sub-subdirectory. It appears in the persistent URI like this: `http://domainnameofserver/subdirectory/subsubdirectory/.../documenttype/PID`
+
+Notation rules for a subdirectory:
+* use normal language
+* no spaces are allowed
+* use a "/" between your subdirectory and your sub-subdirectory (example: "museum/event")
+* do not use "/" at the end
+
+**- Push the changes to**
 
 This is the URL of the GitHub repository to which the htaccess-files should be pushed.
 
