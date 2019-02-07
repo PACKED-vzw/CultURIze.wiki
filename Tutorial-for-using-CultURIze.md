@@ -22,15 +22,15 @@ _Create one!_ to create one (this will open a link in your browser). Fill in you
 
 If you logged in succesfully, you can use the main menu. The purpose of this menu is uploading the CSV-files that will be converted to htaccess-files. 
 
-#### 1. Minimal configurations
+#### Minimal configurations
 
 Fill out the required fields:
 
-##### CSV file path
+##### 1. CSV file path
 
 This is the path to the CSV-format file (= excel/spreadsheet file) that should be converted.
 
-##### Subdirectory
+##### 2. Subdirectory
 
 This is the directory on the GitHub repository to which the htaccess-files will be pushed. A default value for this subdirectory can be configured in the configuration file of the program. We highly recommend configuring a default path, at least to the level of each museum. Also, writing a new htaccess-file to a subdirectory will override an older htaccess- file if present. This means that selecting an appropriate subdirectory is very important.
 
@@ -44,7 +44,7 @@ Notation rules for a subdirectory:
 * use a "/" between your subdirectory and your sub-subdirectory (example: "museum/event")
 * do not use "/" at the end
 
-##### Push the changes to
+##### 3. Push the changes to
 
 This is the URL of the GitHub repository to which the htaccess-files should be pushed, e.g. `https://github.com/PACKED-vzw/CultURIze`
 
