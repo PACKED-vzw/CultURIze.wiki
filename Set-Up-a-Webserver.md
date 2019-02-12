@@ -1,5 +1,5 @@
 (coming soon...)
 * Using Apache as a CultURIze Web Server
-** Apache 2
-** Ubuntu
+<br/>** Apache 2
+<br/>** Ubuntu
 * Using Nginx as a CultURIze web Server
