@@ -3,13 +3,19 @@
 At the time of writing we support Apache only with Nginx support coming in the future.
 There will be more options available in the future. 
 
-#### Circle Ci
+
+#### <details><summary>Circle Ci</summary>
+Requirements: CircleCi account (Login with 
 
 #### Docker 
+
 #### Unix + git + crontab
 
+It might not be the most elegant solution in the list, but it is dirt simple and works.
 
-<details><summary></summary>
+
+
+<details><summary>junk</summary>
 (coming soon...)
 * Using Apache as a CultURIze Web Server
 <br/>** Apache 2
