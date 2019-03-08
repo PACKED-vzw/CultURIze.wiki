@@ -4,8 +4,22 @@ At the time of writing we support Apache only with Nginx support coming in the f
 There will be more options available in the future. 
 
 
-#### <details><summary>Circle Ci</summary>
-Requirements: CircleCi account (Login with 
+#### Circle Ci
+
+Requirements:
+
+* CircleCi account
+* SSH Keypair
+* CircleCi configuration and deploy script*
+* Access to Apache2 Webserver (Ubuntu)
+
+(*The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.)
+
+1. clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally
+2. Go to https://circleci.com/ select "Log in with GitHub" 
+3. Add projects (in the left pane) and select the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository. Select "Set Up Project" 
+4.
+
 
 #### Docker 
 
