@@ -15,12 +15,16 @@ Requirements:
 
 ##### CircleCi setup
 1. clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally
+
 2. Go to https://circleci.com/ select "Log in with GitHub" 
+
 3. Add projects (in the left pane) and select the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository. Select "Set Up Project" and select "Start Building" 
+
 4. Choose "Start Building", it will fail, do not worry about that. First...step 5
-5. In the "Workflows" screen click the cogwheel next to the name of the repository 
 
+5. In the "Workflows" screen click the cogwheel [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]] next to the name of the repository 
 
+6. Select SSH permissions. Leave the website and open a new terminal window copy paste the following  
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
 
