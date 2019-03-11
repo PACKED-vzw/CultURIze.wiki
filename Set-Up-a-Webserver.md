@@ -1,4 +1,4 @@
-
+### (under construction)
 ### Setting up a webserver to server the URLs in your htaccess files
 At the time of writing we support Apache only with Nginx support coming in the future.
 There will be more options available in the future. 
@@ -24,7 +24,13 @@ Requirements:
 
 5. In the "Workflows" screen click the cogwheel [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]] next to the name of the repository 
 
-6. Select SSH permissions. Leave the website and open a new terminal window copy paste the following  
+6. Select SSH permissions. Leave the website and open a new terminal window copy paste the following:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `ssh-keygen -m pem -f changethisintosomethingrelevant`
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This will create an ssh keypair, a private key called to use in &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CircleCi"changethisintosomethingrelevant" and a public key "changethisintosomethingrelevant.pub" to place into the server later.
+
+7.
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
 
