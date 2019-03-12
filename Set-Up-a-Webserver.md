@@ -13,8 +13,8 @@ Requirements:
 * CircleCi configuration and deploy script*
 * Access to Apache2 Webserver (Ubuntu)
 
-##### CircleCi setup
-1. clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally
+#### CircleCi setup
+1. clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
 
 2. Go to https://circleci.com/ select "Log in with GitHub" 
 
@@ -24,11 +24,17 @@ Requirements:
 
 5. In the "Workflows" screen click the cogwheel [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]] next to the name of the repository 
 
-6. Select SSH permissions. Leave the website and open a new terminal window on your computer copy paste the following command:
+6. Select "SSH permissions" in the left pane. Open a new terminal window on your computer copy paste the following command:
 `ssh-keygen -m pem -f changethisname` 
-This will create an ssh keypair, a private key called to use in  CircleCi "changethisname" and a public key "changethisname.pub" to place into the webserver later.
+This will create an ssh keypair, a private key called to use in  CircleCi "changethisname" and a public key "changethisname.pub" to place into the web-server later. 
 
-7.
+7. Back to CircleCi, with the "SSH-Permission" open, click "Add SSH-key". And paste the content of the "changethisname" key we just created, in the "Private Key" feeld. Enter the host name of the web-server in the "Hostname" field. Finally, click "Add SSH-Key". 
+
+8. Scroll up in the left menu pane, find and select "Environment Variables" under "Build Settings".
+Click "Add Variable" and under "name" enter `$SSH_HOST` under "Value" enter the IP address of the web-server. 
+Select "Add Variable" again and it should be added. We need to add a second "Environment variable", click "Add Variable" and under name put `$SSH_USER` and under value enter the username that has access to the web-server. 
+
+
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
 
