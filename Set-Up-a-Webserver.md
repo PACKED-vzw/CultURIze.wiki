@@ -20,25 +20,29 @@ Requirements:
 
 3. Add projects (in the left pane) and select the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository. Select "Set Up Project" and select "Start Building" 
 
-4. Choose "Start Building", it will fail, do not worry about that. First...step 5
+4. Choose "Start Building", it will fail, do not worry about that.
 
-5. In the "Workflows" screen click the cogwheel [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]] next to the name of the repository 
+5. In the "Workflows" screen click the little cogwheel [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]] next to the name of the repository we just added to the workflows.
 
 6. Select "SSH permissions" in the left pane. On your computer, open a new terminal window and copy paste the following command:
 `ssh-keygen -m pem -f changethisname` 
-This will create an ssh keypair, a private key called to use in  CircleCi "changethisname" and a public key "changethisname.pub" to place into the web-server later. 
+This will create an ssh key-pair, a private key called "changethisname" to use in  CircleCi and a public key "changethisname.pub" to place on the web-server later. 
 
-7. Back to CircleCi, with the "SSH-Permission" open, click "Add SSH-key". And paste the content of the "changethisname" key we just created, in the "Private Key" feeld. Enter the host name of the web-server in the "Hostname" field. Finally, click "Add SSH-Key". 
+7. Back to CircleCi, with the "SSH-Permission" open, click "Add SSH-key". And paste the content of the "changethisname" key we just created, in the "Private Key" field. Enter the host name of the web-server in the "Hostname" field. Finally, click "Add SSH-Key". 
 
 8. Scroll up in the left menu pane, find and select "Environment Variables" under "Build Settings". We are going to add two variables to the build project. 
 Click "Add Variable" and under "name" enter `$SSH_HOST` under "Value" enter the IP address of the web-server. 
 Select "Add Variable" again and it should be added. We need to add a second "Environment variable", click "Add Variable" and under name put `$SSH_USER` and under value enter the username that has access to the web-server. Select "Add variable" for the last time, now both should be added to the list. 
 
-9. We are done with the CircleCi configuration, now you need to customize the config and the deploy.sh script in the locally cloned repository. Push the changes back to Github.
+9. We are done with the CircleCi configuration, now you need to customize the config and the deploy.sh script in the locally cloned repository. Push the changes back to GitHub.
 
-10. Now clone the repository on the webserver, and move the deploy.sh scrip to your home folder. 
+10. Now clone the repository on the web-server, and move the deploy.sh scrip to your home folder.
 
-11. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the webserver and be live immediatly.
+11. Add the content of the "changethisname.pub" key file to the authorized_keys file on the web-server. 
+The simple way to do this is to open the "changethisname.pub" key with text-editor copy everything and paste it in the authorized_keys file open in vim or nano on the server, if you already have a key there, paste the new key after a new line (enter). 
+
+
+13. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the web-server and be live immediately.
 
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
