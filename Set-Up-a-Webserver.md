@@ -38,7 +38,7 @@ Select "Add Variable" again and it should be added. We need to add a second "Env
 
 10. Now clone the repository on the webserver, and move the deploy.sh scrip to your home folder. 
 
-11. You can use your forked Culturize-CircleCi-Backed repository to receive your  
+11. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the webserver and be live immediatly.
 
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
