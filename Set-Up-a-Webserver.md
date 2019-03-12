@@ -24,7 +24,7 @@ Requirements:
 
 5. In the "Workflows" screen click the cogwheel [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]] next to the name of the repository 
 
-6. Select "SSH permissions" in the left pane. Open a new terminal window on your computer copy paste the following command:
+6. Select "SSH permissions" in the left pane. On your computer, open a new terminal window and copy paste the following command:
 `ssh-keygen -m pem -f changethisname` 
 This will create an ssh keypair, a private key called to use in  CircleCi "changethisname" and a public key "changethisname.pub" to place into the web-server later. 
 
