@@ -14,7 +14,7 @@ Requirements:
 * Access to Apache2 Webserver (Ubuntu)
 
 #### CircleCi setup
-1. clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
+1. Fork and clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
 
 2. Go to https://circleci.com/ select "Log in with GitHub" 
 
@@ -30,10 +30,15 @@ This will create an ssh keypair, a private key called to use in  CircleCi "chang
 
 7. Back to CircleCi, with the "SSH-Permission" open, click "Add SSH-key". And paste the content of the "changethisname" key we just created, in the "Private Key" feeld. Enter the host name of the web-server in the "Hostname" field. Finally, click "Add SSH-Key". 
 
-8. Scroll up in the left menu pane, find and select "Environment Variables" under "Build Settings".
+8. Scroll up in the left menu pane, find and select "Environment Variables" under "Build Settings". We are going to add two variables to the build project. 
 Click "Add Variable" and under "name" enter `$SSH_HOST` under "Value" enter the IP address of the web-server. 
-Select "Add Variable" again and it should be added. We need to add a second "Environment variable", click "Add Variable" and under name put `$SSH_USER` and under value enter the username that has access to the web-server. 
+Select "Add Variable" again and it should be added. We need to add a second "Environment variable", click "Add Variable" and under name put `$SSH_USER` and under value enter the username that has access to the web-server. Select "Add variable" for the last time, now both should be added to the list. 
 
+9. We are done with the CircleCi configuration, now you need to customize the config and the deploy.sh script in the locally cloned repository. Push the changes back to Github.
+
+10. Now clone the repository on the webserver, and move the deploy.sh scrip to your home folder. 
+
+11. You can use your forked Culturize-CircleCi-Backed repository to receive your  
 
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
