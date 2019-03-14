@@ -10,7 +10,7 @@ Requirements:
 * Unix (Mac & Ubuntu tested)
 * CircleCi account
 * SSH Keypair
-* CircleCi configuration and deploy script*
+* CircleCi configuration and deploy script, [which are available here.](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI)
 * Access to [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (mysql and php are not mandatory for this setup) 
 
 #### CircleCi setup
@@ -34,14 +34,12 @@ This will create an ssh key-pair, a private key called "changethisname" to use i
 Click "Add Variable" and under "name" enter `$SSH_HOST` under "Value" enter the IP address of the web-server. 
 Select "Add Variable" again and it should be added. We need to add a second "Environment variable", click "Add Variable" and under name put `$SSH_USER` and under value enter the username that has access to the web-server. Select "Add variable" for the last time, now both should be added to the list. 
 
-9. We are done with the CircleCi configuration, now you need to customize the config and the deploy.sh script in the locally cloned repository. Push the changes back to GitHub.
+9. Now clone the repository on the web-server, and copy or move the deploy.sh script to your home folder on the server. 
 
-10. Now clone the repository on the web-server, and copy or move the deploy.sh script to your home folder on the server. 
-
-11. Add the content of the "changethisname.pub" key file to the authorized_keys file on the web-server. 
+10. Add the content of the "changethisname.pub" key file to the authorized_keys file on the web-server. 
 The simple way to do this is to open the "changethisname.pub" key with text-editor copy everything and paste it in the authorized_keys file open in vim or nano on the server, if you already have a key there, paste the new key after a new line (enter). 
 
-12. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the web-server and be live immediately.
+11. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the web-server and be live immediately.
 
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
