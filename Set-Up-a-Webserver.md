@@ -26,7 +26,7 @@ Requirements:
 
 6. Select "SSH permissions" in the left pane. On your computer, open a new terminal window and copy paste the following command:
 `ssh-keygen -m pem -f changethisname` 
-This will create an ssh key-pair, a private key called "changethisname" to use in  CircleCi and a public key "changethisname.pub" to place on the web-server later. 
+This will create an ssh key-pair, a private key called "changethisname" to use in  CircleCi and a public key "changethisname.pub" to place on the web-server later. Save them in the .ssh directory in your user folder. On mac and linux this is `/home/yourusername/.ssh/` on windows this should be `C:\Users\yourusername\.ssh\` [More information about SSH Keys pairs.](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys--2)
 
 7. Back to CircleCi, with the "SSH-Permission" open, click "Add SSH-key". And paste the content of the "changethisname" key we just created, in the "Private Key" field. Enter the host name of the web-server in the "Hostname" field. Finally, click "Add SSH-Key". 
 
