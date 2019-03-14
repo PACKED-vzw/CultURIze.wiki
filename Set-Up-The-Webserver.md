@@ -1,5 +1,5 @@
 ### (under construction)
-### Setting up a webserver to server the URLs in your htaccess files
+### Setting up a webserver to serve the URLs in your htaccess files
 At the time of writing we support Apache only with Nginx support coming in the future.
 There will be more options available in the future. 
 
@@ -11,7 +11,7 @@ Requirements:
 * CircleCi account
 * SSH Keypair
 * CircleCi configuration and deploy script*
-* Access to Apache2 Webserver (Ubuntu)
+* Access to [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (mysql and php are not mandatory for this setup) 
 
 #### CircleCi setup
 1. Fork and clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
@@ -36,13 +36,12 @@ Select "Add Variable" again and it should be added. We need to add a second "Env
 
 9. We are done with the CircleCi configuration, now you need to customize the config and the deploy.sh script in the locally cloned repository. Push the changes back to GitHub.
 
-10. Now clone the repository on the web-server, and move the deploy.sh scrip to your home folder.
+10. Now clone the repository on the web-server, and copy or move the deploy.sh script to your home folder on the server. 
 
 11. Add the content of the "changethisname.pub" key file to the authorized_keys file on the web-server. 
 The simple way to do this is to open the "changethisname.pub" key with text-editor copy everything and paste it in the authorized_keys file open in vim or nano on the server, if you already have a key there, paste the new key after a new line (enter). 
 
-
-13. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the web-server and be live immediately.
+12. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the web-server and be live immediately.
 
 
 *The configuration files are available in [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository.
