@@ -1,7 +1,6 @@
-### (under construction)
-### Setting up a webserver to serve the URLs in your htaccess files
+### Setting up a webserver to serve the URLs in your .htaccess files
 At the time of writing we support Apache only with Nginx support coming in the future.
-There will be more options available in the future. 
+There will be more options available in the future, for now the CircleCi option and Unix + Crontab method is tested and working. 
 
 
 #### Circle Ci
@@ -11,7 +10,7 @@ Requirements:
 * CircleCi account
 * SSH Keypair
 * CircleCi configuration and deploy script, [which are available here.](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI)
-* Access to [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (mysql and php are not mandatory for this setup) 
+* Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (mysql and php are not mandatory for this setup) 
 
 #### CircleCi setup
 1. Fork and clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
@@ -61,7 +60,7 @@ Even though CircleCi is not being used to test build software, it is still possi
 
 
 
-#### Docker 
+#### Docker ([under construction](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
 
 #### Unix + git + crontab
 
