@@ -47,7 +47,7 @@ The simple way to do this is to open the "changethisname.pub" key with text-edit
 * Getting feedback about the CircleCi build status:
 Even though CircleCi is not being used to test build software, it is still possible to use the CircleCi dashboard to get feedback when something does not work in the workflow, specifically copying files to the webserver. 
 
- Click on the latest job status
+ Click on the latest job status.
 
 
 [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/circlecijob.png|alt=circlecijobstatus]]
