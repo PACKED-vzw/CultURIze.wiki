@@ -45,14 +45,14 @@ The simple way to do this is to open the "changethisname.pub" key with text-edit
 #### Troubleshooting 
 * If you run into problems where your uri's are not being served. It may be a permissions issue, check this source and scroll down to [To set file permissions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-LAMP.html#To_Set_File_Permissions) for more information.
 * Getting feedback about the CircleCi build status:
-Even though we are not using CircleCi to test build software, we can still use the CircleCi dashboard to get feedback when something does not work in the workflow, specifically copying files to the webserver. 
+Even though CircleCi is not being used to test build software, it is still possible to use the CircleCi dashboard to get feedback when something does not work in the workflow, specifically copying files to the webserver. 
 
-* Click on the latest job status
+ Click on the latest job status
 
 
 [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/circlecijob.png|alt=circlecijobstatus]]
 
-* At the bottom of the job detail page you will find an output of the processes that failed.
+ At the bottom of the job detail page you will find an output of the processes that failed.
 
 
 
