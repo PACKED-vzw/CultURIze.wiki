@@ -2,7 +2,7 @@
 At the time of writing, we only support Apache with Nginx support coming in the future.
 There will be more options available in the future, for now the CircleCI option and Unix + Crontab method are tested and working. 
 
-##Circle Ci
+## Circle Ci
 
 ### Requirements
 * Unix (Mac & Ubuntu tested)
