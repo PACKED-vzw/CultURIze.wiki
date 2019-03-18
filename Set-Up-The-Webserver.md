@@ -55,7 +55,8 @@ After selecting _Add variable_, both items should be added to the list.
 
 10. Add the content of the `changethisname.pub` key file to the `authorized_keys` file on the webserver. The simple way to do this is to open the `changethisname.pub` key with a text editor and copy paste everything in the `authorized_keys` file. On the server, use `vim` or `nano` to open the `authorized_keys` file. If you already have a key there, paste the new key after a new line (enter). 
 
-11. You can now push the `.htaccess` files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account. The `.htaccess`-files will automatically be moved to the /var/www/ folder on the webserver and so your PID's are live immediately.
+11. You can now push the `.htaccess` files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account. The `.htaccess`-files will automatically be moved to the /var/www/ folder on the webserver and so your PID's are live immediately. 
+Keep in mind that you have to be the owner of the repository you are pushing to.
 
 
 ### Troubleshooting 
