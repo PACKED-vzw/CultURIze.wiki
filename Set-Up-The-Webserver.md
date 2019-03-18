@@ -37,7 +37,19 @@ Paste the content of the private key we just created (`changethisname`) in the _
 
 A simple way to do is, is to open the `changethisname` file with a text editor and copy paste the complete content of the file in the _Private Key_ field. Enter the host name of the webserver in the _Hostname_ field. Finally, click _Add SSH-Key_. 
 
-8. Scroll up in the left menu pane and select _Environment Variables_ under _Build Settings_. We are going to add two variables. Click _Add Variable_ and enter `SSH_HOST` under _name_. Under _value_, enter the IP-address (e.g. `172.16.254.1`) or host (e.g. `www.example.org`) of the webserver. After selecting _Add Variable_ again, the variable should be added. Next, enter the second variable with name `SSH_USER` and the name of the user that has access to the webserver. After selecting _Add variable_, both items should be added to the list. 
+8. Scroll up in the left menu pane and select _Environment Variables_ under _Build Settings_.
+
+[[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/environmentvariables.png|envirinment variables]]
+
+We are going to add two variables. Click _Add Variable_ and enter `SSH_HOST` under _name_. Under _value_, enter the IP-address (e.g. `172.16.254.1`) or host (e.g. `www.example.org`) of the webserver.
+
+[[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/SSH_host.png|Ssh-host]]
+
+After selecting _Add Variable_ again, the variable should be added. Next, enter the second variable with name `SSH_USER` and the name of the user that has access to the webserver.
+
+[[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/environmentvariablesSSH_USER.png|SSH_USER]]
+
+After selecting _Add variable_, both items should be added to the list. 
 
 9. Now clone the repository in the home folder of your webserver (`cd ~ && git clone https://github.com/yourusername/CultURIze-Back-end-CircleCI`), and copy or move the `deploy.sh` script to your home folder on the server (`cd CultURIze-Back-end-CircleCI && mv .circleci/deploy.sh ~`).
 
