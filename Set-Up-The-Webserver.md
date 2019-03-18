@@ -13,7 +13,7 @@ Requirements:
 * Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (mysql and php are not mandatory for this setup) 
 
 #### CircleCi setup
-1. Fork and clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
+1. Fork [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/Selectie_014.png]] and clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
 
 2. Go to https://circleci.com/ select "Log in with GitHub" 
 
