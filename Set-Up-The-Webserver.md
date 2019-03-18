@@ -1,76 +1,55 @@
 ### Setting up a webserver to serve the URLs in your .htaccess files
-At the time of writing we support Apache only with Nginx support coming in the future.
-There will be more options available in the future, for now the CircleCi option and Unix + Crontab method is tested and working. 
-
+At the time of writing, we only support Apache with Nginx support coming in the future.
+There will be more options available in the future, for now the CircleCI option and Unix + Crontab method are tested and working. 
 
 #### Circle Ci
 
-Requirements:
+##### Requirements
 * Unix (Mac & Ubuntu tested)
-* CircleCi account
-* SSH Keypair
-* CircleCi configuration and deploy script, [which are available here.](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI)
-* Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (mysql and php are not mandatory for this setup) 
+* a CircleCI account
+* Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
+* Access to a terminal window
 
-#### CircleCi setup
-1. Fork [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/Selectie_014.png]] and clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally. `git clone https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI`
+##### Setup
+1. First fork and then clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally: `git clone https://github.com/yourusername/CultURIze-Back-end-CircleCI`.  
 
-2. Go to https://circleci.com/ select "Log in with GitHub" 
+![fork](https://raw.githubusercontent.com/PACKED-vzw/CultURIze/master/doc/images/forklogo.png)
 
-3. Add projects (in the left pane) and select the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository. Select "Set Up Project" and select "Start Building" 
+2. Go to https://circleci.com/ select _Log in with GitHub_.
 
-4. Choose "Start Building", it will fail, do not worry about that.
+3. Add projects to your CircleCI account (in the left pane) and select the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository. Select _Set Up Project_ and select _Start Building_ 
 
-5. In the "Workflows" screen click the little cogwheel [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]] next to the name of the repository we just added to the workflows.
+4. Choose _Start Building_. It will fail. Do not worry about that.
 
-6. Select "SSH permissions" in the left pane. On your computer, open a new terminal window and copy paste the following command:
-`ssh-keygen -m pem -f changethisname` 
-This will create an ssh key-pair, a private key called "changethisname" to use in  CircleCi and a public key "changethisname.pub" to place on the web-server later. Save them in the .ssh directory in your user folder. On mac and linux this is `/home/yourusername/.ssh/` on windows this should be `C:\Users\yourusername\.ssh\` [More information about SSH Keys pairs.](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys--2)
+5. In the _Workflows_ screen, click the little cogwheel next to the name of the repository we just added to the workflows.
 
-7. Back to CircleCi, with the "SSH-Permission" open, click "Add SSH-key". And paste the content of the "changethisname" key we just created, in the "Private Key" field. Enter the host name of the web-server in the "Hostname" field. Finally, click "Add SSH-Key". 
+[[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/cogwheelcircle.png|alt=cogwheel]]
 
-8. Scroll up in the left menu pane, find and select "Environment Variables" under "Build Settings". We are going to add two variables to the build project. 
-Click "Add Variable" and under "name" enter `$SSH_HOST` under "Value" enter the IP address of the web-server. 
-Select "Add Variable" again and it should be added. We need to add a second "Environment variable", click "Add Variable" and under name put `$SSH_USER` and under value enter the username that has access to the web-server. Select "Add variable" for the last time, now both should be added to the list. 
+6. We now need to create some [SSH keys](https://en.wikipedia.org/wiki/Public-key_cryptography) so that CircleCI can deploy your .htaccess-files on your webserver. Open a terminal window and copy paste the following command: `ssh-keygen -m pem -f changethisname` (change `changethisname` to a name of your choice). Enter no passpharse and save the files in your `.ssh` directory. On Mac and Linux this is `~/.ssh/`, on windows this should be `C:\Users\yourusername\.ssh\`. This command will create an ssh key-pair: a public and a private key. Your private key is called `changethisname`, The public key `changethisname.pub`. We will use the private key in CircleCI and the public key on the webserver. [More information about SSH Keys pairs.](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys--2)
 
-9. Now clone the repository on the web-server, and copy or move the deploy.sh script to your home folder on the server. 
+7. Back to CircleCI, open the "_SSH-Permissions_ tab in the left pane and click _Add SSH-key_. Paste the content of the private key we just created (`changethisname`) in the _Private Key_ field. A simple way to do is, is to open the `changethisname` file with a text editor and copy paste the complete content of the file in the _Private Key_ field. Enter the host name of the webserver in the _Hostname_ field. Finally, click _Add SSH-Key_. 
 
-10. Add the content of the "changethisname.pub" key file to the authorized_keys file on the web-server. 
-The simple way to do this is to open the "changethisname.pub" key with text-editor copy everything and paste it in the authorized_keys file open in vim or nano on the server, if you already have a key there, paste the new key after a new line (enter). 
+8. Scroll up in the left menu pane and select _Environment Variables_ under _Build Settings_. We are going to add two variables. Click _Add Variable_ and enter `SSH_HOST` under _name_. Under _value_, enter the IP-address (e.g. `172.16.254.1`) or host (e.g. `www.example.org`) of the webserver. After selecting _Add Variable_ again, the variable should be added. Next, enter the second variable with name `SSH_USER` and the name of the user that has access to the webserver. After selecting _Add variable_, both items should be added to the list. 
 
-11. You can now push the htaccess files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account and the URI's will automatically be moved to the /var/www/ folder on the web-server and be live immediately.
+9. Now clone the repository in the home folder of your webserver (`cd ~ && git clone https://github.com/yourusername/CultURIze-Back-end-CircleCI`), and copy or move the `deploy.sh` script to your home folder on the server (`cd CultURIze-Back-end-CircleCI && cp .circleci/deploy.sh ~`).
+
+10. Add the content of the `changethisname.pub` key file to the `authorized_keys` file on the webserver. The simple way to do this is to open the `changethisname.pub` key with a text editor and copy paste everything in the `authorized_keys` file. On the server, use `vim` or `nano` to open the `authorized_keys` file. If you already have a key there, paste the new key after a new line (enter). 
+
+11. You can now push the `.htaccess` files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account. The `.htaccess`-files will automatically be moved to the /var/www/ folder on the webserver and so your PID's are live immediately.
 
 
-#### Troubleshooting 
+##### Troubleshooting 
 * If you run into problems where your uri's are not being served. It may be a permissions issue, check this source and scroll down to [To set file permissions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-LAMP.html#To_Set_File_Permissions) for more information.
-* Getting feedback about the CircleCi build status:
-Even though CircleCi is not being used to test build software, it is still possible to use the CircleCi dashboard to get feedback when something does not work in the workflow, specifically copying files to the webserver. 
-
- Click on the latest job status.
-
+* Getting feedback about the CircleCi build status: Even though CircleCi is not being used to test build software, it is still possible to use the CircleCi dashboard to get feedback when something does not work in the workflow, specifically copying files to the webserver. 
+    * Click on the latest job status. 
+    * At the bottom of the job detail page you will find an output of the processes that failed.
 
 [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/circlecijob.png|alt=circlecijobstatus]]
 
- At the bottom of the job detail page you will find an output of the processes that failed.
-
-
-
-
 [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/circlecijobdetails.png|alt=circlecijobstatus]]
-
-
 
 #### Docker ([under construction](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
 
 #### Unix + git + crontab
 
 It might not be the most elegant solution in the list, but it is dirt simple and works.
-
-
-
-<details><summary>junk</summary>
-(coming soon...)
-* Using Apache as a CultURIze Web Server
-<br/>** Apache 2
-<br/>** Ubuntu
-* Using Nginx as a CultURIze web Server
