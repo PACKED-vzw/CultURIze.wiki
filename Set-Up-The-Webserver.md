@@ -1,16 +1,16 @@
-### Setting up a webserver to serve the URLs in your .htaccess files
+# Setting up a webserver to serve the URLs in your .htaccess files
 At the time of writing, we only support Apache with Nginx support coming in the future.
 There will be more options available in the future, for now the CircleCI option and Unix + Crontab method are tested and working. 
 
-#### Circle Ci
+##Circle Ci
 
-##### Requirements
+### Requirements
 * Unix (Mac & Ubuntu tested)
 * a CircleCI account
 * Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
 * Access to a terminal window
 
-##### Setup
+### Setup
 1. First fork and then clone the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) locally: `git clone https://github.com/yourusername/CultURIze-Back-end-CircleCI`.  
 
 ![fork](https://raw.githubusercontent.com/PACKED-vzw/CultURIze/master/doc/images/forklogo.png)
@@ -38,7 +38,7 @@ There will be more options available in the future, for now the CircleCI option 
 11. You can now push the `.htaccess` files through the Culturize app to the forked Culturize-CircleCi-Backend repository on your account. The `.htaccess`-files will automatically be moved to the /var/www/ folder on the webserver and so your PID's are live immediately.
 
 
-##### Troubleshooting 
+### Troubleshooting 
 * If you run into problems where your uri's are not being served. It may be a permissions issue, check this source and scroll down to [To set file permissions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-LAMP.html#To_Set_File_Permissions) for more information.
 * Getting feedback about the CircleCi build status: Even though CircleCi is not being used to test build software, it is still possible to use the CircleCi dashboard to get feedback when something does not work in the workflow, specifically copying files to the webserver. 
     * Click on the latest job status. 
@@ -48,8 +48,8 @@ There will be more options available in the future, for now the CircleCI option 
 
 [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/circlecijobdetails.png|alt=circlecijobstatus]]
 
-#### Docker ([under construction](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
+## Docker ([under construction](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
 
-#### Unix + git + crontab
+## Unix + git + crontab
 
 It might not be the most elegant solution in the list, but it is dirt simple and works.

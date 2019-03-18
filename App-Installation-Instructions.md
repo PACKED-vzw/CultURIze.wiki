@@ -1,11 +1,8 @@
 # Windows #
-(Windows installer instructies)
+(Windows installer under construction)
 
 # Linux/Mac #
-## Introduction ##
 
-This file contains instruction for whoever wants to setup a fork of this project and distribute it to others.
-https://github.com/PACKED-vzw/CultURIze/wiki
 ## How to setup a fork of the Culturize App
 
 ### 0. What you'll need
