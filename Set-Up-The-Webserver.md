@@ -31,7 +31,7 @@ There will be more options available in the future, for now the CircleCI option 
 
 8. Scroll up in the left menu pane and select _Environment Variables_ under _Build Settings_. We are going to add two variables. Click _Add Variable_ and enter `SSH_HOST` under _name_. Under _value_, enter the IP-address (e.g. `172.16.254.1`) or host (e.g. `www.example.org`) of the webserver. After selecting _Add Variable_ again, the variable should be added. Next, enter the second variable with name `SSH_USER` and the name of the user that has access to the webserver. After selecting _Add variable_, both items should be added to the list. 
 
-9. Now clone the repository in the home folder of your webserver (`cd ~ && git clone https://github.com/yourusername/CultURIze-Back-end-CircleCI`), and copy or move the `deploy.sh` script to your home folder on the server (`cd CultURIze-Back-end-CircleCI && cp .circleci/deploy.sh ~`).
+9. Now clone the repository in the home folder of your webserver (`cd ~ && git clone https://github.com/yourusername/CultURIze-Back-end-CircleCI`), and copy or move the `deploy.sh` script to your home folder on the server (`cd CultURIze-Back-end-CircleCI && mv .circleci/deploy.sh ~`).
 
 10. Add the content of the `changethisname.pub` key file to the `authorized_keys` file on the webserver. The simple way to do this is to open the `changethisname.pub` key with a text editor and copy paste everything in the `authorized_keys` file. On the server, use `vim` or `nano` to open the `authorized_keys` file. If you already have a key there, paste the new key after a new line (enter). 
 
