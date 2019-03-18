@@ -6,8 +6,9 @@
 ## How to setup a fork of the Culturize App
 
 ### 0. What you'll need
-  * [Git](https://git-scm.com/) *(Used both to clone the repo, and as a dependency of the Culturize App that isn't downloaded by npm)*
-  * [Node.js](https://nodejs.org/en/)
+  * [Git](https://git-scm.com/)
+  * [Node.js](https://nodejs.org/en/). Check your installation with the command `node -v` in the terminal
+  * [npm](https://www.npmjs.com/get-npm). npm is normally distributed with Node.js. This means that when you download Node.js, npm is automatically installed on your computer. To check that you have npm installed, use this command in your terminal: `npm -v`.
   * 15 minutes of your time
 
 ### 1. Fork the Repo on GitHub, and clone it on your local machine.
@@ -22,7 +23,7 @@
   * `cd CultURIze`
   
 ### 2. Downloading the dependencies
- Once you have completed the previous steps, you should have a command prompt open with the current working directory being the `CultURIze` folder. If that's the case, type `npm install`. This will download everything you need in for the app to work.
+ Once you have completed the previous steps, you should have a command prompt open with the current working directory being the `CultURIze` folder. If that's the case, type `npm install`. This will download everything you need  for the app to work.
   
 ### 3. Obtaining API Keys and Configuring the app
  Navigate to the `CultURIze` folder in your file explorer, go to `src` and locate `culturize.conf.example.ts`, duplicate this file and remove the `.example`. You should now have 2 files `culturize.conf.example.ts` and `culturize.conf.ts`. Open `culturize.conf.ts` with your favorite editor and locate theses 2 lines:
@@ -49,8 +50,8 @@
    * **Authorization callback URL:**
      This is a bit more important, you'll need to type `https://localhost`. Do not use any other URL.
      
-  Once you click "Register Application", you should have your Client ID and Client Secret right in front of you. Copy them and paste them between the quotes in their respective place in the config file. The final result should look like this:
-  ![Keys](https://i.imgur.com/2myN9ok.png)
+Once you click "Register Application", you should have your Client ID and Client Secret right in front of you. Copy them and paste them between the quotes in their respective place in the config file. The final result should look like this:
+![Keys](https://i.imgur.com/2myN9ok.png)
   
 Now, save the file and close it.
 
@@ -66,15 +67,12 @@ Try to click the login button, after a few seconds, a popup should appear, promp
  
  ### 5: Hosting
  #### A: Use an existing solution
-   * If your file are small enough (<100 redirections), you can use a existing organisation's GitHub repo such as [W3ID's](https://github.com/perma-id/w3id.org). 
-   Just paste this link in the "Push the changes to:" field when using the app and you'll be good to go! But be aware, you won't control what goes in the repo. They will decide if they want to accept your changes or not, and they might refuse!
+  If your file are small enough (<100 redirections), you can use a existing organisation's GitHub repo such as [W3ID's](https://github.com/perma-id/w3id.org). 
+  
+  Just paste this link in the "Push the changes to:" field when using the app and you'll be good to go! But be aware, you won't control what goes in the repo. They will decide if they want to accept your changes or not, and they might refuse!
  
- #### B: Your own solution
- * 1. Create a new GitHub repo where users will be able to make Pull Requests
-   This is simple as the repo does not require any boilerplate. Just create a new GitHub repo. If you want your repo to be the default one for the users of your fork, you can go in the `culturize.conf.ts` file and locate the `repo` variable in `PublishFormDefaults`. Copy-paste the link to your repo between the quotes and now your repo should be the default one that the users will see when opening the app.
-
- * 2. Setup continuous integration between your repo and a server
-   You'll probably want to have the changes live as soon as possible once the server is updated. For that, you can setup CI solution such as [CircleCI](https://circleci.com/docs/2.0/). **Also:** Don't forget [to allow mod_rewrite on your Apache server!](https://www.digitalocean.com/community/tutorials/how-to-rewrite-urls-with-mod_rewrite-for-apache-on-ubuntu-16-04) 
+#### B: Your own solution
+Create an own GitHub repository to store your `.htaccess`-files. Go to [Set Up a Code Repository](./Set-Up-a-Code-Repository.md) for installation instructions. Next, [configure your GitHub repo and webserver](./Set-Up-The-Webserver.md). 
    
 ### 6: Packaging/Distributing the App
  * We don't provide ways of packaging the app (creating installer/executables) by default. To package the app and distribute it, you might be interested in the following resources:
