@@ -1,8 +1,8 @@
 # Setting up a webserver to serve the URLs in your .htaccess files
 At the time of writing, we only support Apache with Nginx support coming in the future.
-There will be more options available in the future, for now the CircleCI option and Unix + Crontab method are tested and working. 
+There will be more options available in the future, for now the CircleCI option and Unix + Crontab method are tested and working. All of the below options have one requirement in common, you will need to enable mod_rewrite on your apache server. You can find more information [here](https://www.digitalocean.com/community/tutorials/how-to-rewrite-urls-with-mod_rewrite-for-apache-on-ubuntu-16-04).
 
-## Circle Ci
+## CircleCi
 
 ### Requirements
 * Unix (Mac & Ubuntu tested)
@@ -73,4 +73,11 @@ Keep in mind that you have to be the owner of the repository you are pushing to.
 
 ## Unix + git + crontab
 
+### Requirements
 It might not be the most elegant solution in the list, but it is dirt simple and works.
+
+* Unix (Mac & Ubuntu tested)
+* GitHub account
+* Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
+* Access to a terminal windows
+
