@@ -1,5 +1,5 @@
 How to make a CultURIze spreadsheet:
-1. Use CSV format
+1. Use CSV format. For column names use the exact names as stated here below.
 2. The **obligatory columns** are: 
 * `PID` - contains a persistent identifier for the object 
 * `URL` - contains a webadres to where the PID should redirect
