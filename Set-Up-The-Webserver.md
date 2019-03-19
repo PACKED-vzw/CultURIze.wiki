@@ -79,5 +79,9 @@ It might not be the most elegant solution in the list, but it is dirt simple and
 * Unix (Mac & Ubuntu tested)
 * GitHub account
 * Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
-* Access to a terminal windows
+* Access to a terminal window
+
+1. First setup an empty repository on your GitHub account. 
+2. Clone it to your web-server, but use the `-b` (bare), so that would be `clone -b  https:github.com/username/repository`  
+3. followed by ``
 
