@@ -69,7 +69,7 @@ Keep in mind that you have to be the owner of the repository you are pushing to.
 
 ## Docker ([under construction](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
 
-## Unix + git + crontab
+## Unix + git + crontab (Documentation under construction)
 
 ### Requirements
 It might not be the most elegant solution in the list, but it is dirt simple and works.
@@ -80,6 +80,8 @@ It might not be the most elegant solution in the list, but it is dirt simple and
 * Access to a terminal window
 
 1. First setup an empty repository on your GitHub account. 
-2. Clone it to your web-server, but use the `-b` (bare), so that would be `clone -b  https:github.com/username/repository`  
-3. followed by ``
+2. Clone it to your web-server, but use the `-b` (bare), in order to set a bare git repository `clone -b  https:github.com/username/repository` 
+3. followed by `git fetch --force origin`
+4. `git --work-tree=/var/www/html --git-dir=/home/_username_/Desktop/nameofyourrepository/.git checkout -f` 
+5. 
 
