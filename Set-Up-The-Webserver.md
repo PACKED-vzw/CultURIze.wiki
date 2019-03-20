@@ -69,10 +69,10 @@ Keep in mind that you have to be the owner of the repository you are pushing to.
 
 ## Docker ([under construction](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
 
-## Unix + git + crontab (Documentation under construction)
-
+## Unix + git + crontab
+### (Documentation under construction and prone to change)
 ### Requirements
-It might not be the most elegant solution in the list, but it is dirt simple and works.
+It might not be the most elegant solution in the list, but it is dirt simple and it works. 
 
 * Unix (Mac & Ubuntu tested)
 * GitHub account
@@ -80,8 +80,11 @@ It might not be the most elegant solution in the list, but it is dirt simple and
 * Access to a terminal window
 
 1. First setup an empty repository on your GitHub account. 
-2. Clone it to your web-server, but use the `-b` (bare), in order to set a bare git repository `clone -b  https:github.com/username/repository` 
-3. followed by `git fetch --force origin`
+2. Clone it to your web-server, but use the `-b` (bare), `clone -b  https:github.com/username/repository` we will set a working directory later. This is so the new files will automatically end up in the `/var/www/` directory.
+3. Followed by `git fetch --force origin`
 4. `git --work-tree=/var/www/html --git-dir=/home/_username_/Desktop/nameofyourrepository/.git checkout -f` 
-5. 
+5. `git --work-tree=/var/www/html checkout -f`
+6. Now we will set up a crontab rule to, simply put, pull changes at a specific interval. On your webserver enter `sudo crontab -e` copy and paste this command on a new line `0 */1 * * * cd /home/username/htaccess/htaccess.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in /var/www/. Change the timing based on your needs. Now you can set this repository as your location inside the CultURIze app, depending on the timing your URI's should be live no more than an hour later. 
+
+
 
