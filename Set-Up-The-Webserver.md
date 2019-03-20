@@ -1,12 +1,10 @@
-# Setting up a webserver to serve the URLs in your .htaccess files
-At the time of writing, we only support Apache with Nginx support coming in the future.
-There will be more options available in the future, for now the CircleCI option and Unix + Crontab method are tested and working. All of the below options have one requirement in common, you will need to enable mod_rewrite on your apache server. You can find more information [here](https://www.digitalocean.com/community/tutorials/how-to-rewrite-urls-with-mod_rewrite-for-apache-on-ubuntu-16-04).
+At the time of writing, we only support Apache, with Nginx support coming in the future. There will be more options available in the future, for now the CircleCI option and Unix + Crontab method are tested and working. All of the below options have one requirement in common: you will need to enable mod_rewrite on your apache server. You can find more information [here](https://www.digitalocean.com/community/tutorials/how-to-rewrite-urls-with-mod_rewrite-for-apache-on-ubuntu-16-04).
 
 ## CircleCi
 
 ### Requirements
 * Unix (Mac & Ubuntu tested)
-* a CircleCI account
+* A CircleCI account
 * Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
 * Access to a terminal window
 
@@ -17,7 +15,7 @@ There will be more options available in the future, for now the CircleCI option 
 
 2. Go to https://circleci.com/ select _Log in with GitHub_.
 
-3. Add projects to your CircleCI account (in the left pane) and select the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository. Select _Set Up Project_ and select _Start Building_ 
+3. Add projects to your CircleCI account (in the left pane) and select the [Culturize-Back-end-CircleCi](https://github.com/PACKED-vzw/CultURIze-Back-end-CircleCI) repository. repository. Select Set Up Project and select _Start Building_
 
 4. Choose _Start Building_. It will fail. Do not worry about that.
 
