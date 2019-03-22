@@ -80,12 +80,11 @@ It might not be the most elegant solution in the list, but it is dirt simple and
 * Access to a terminal window
 
 1. First setup an empty repository on your GitHub account and name it htaccess. 
-2. Clone it to your home folder on the web-server, but use the `-b` (bare), `clone -b  https:github.com/username/repository` we will set a working directory later. This is so the new files will automatically end up in the `/var/www/` directory.
-3. change to your htaccess directory `cd /home/_username_/htaccess/`
+2. Clone it to your home folder on the web-server, but use the `-b` (bare), `clone -b  https:github.com/username/htaccess` we will set a working directory later. This is so the new files will automatically end up in the `/var/www/` directory.
+3. change to your htaccess directory `cd /$HOME/htaccess.git/`
 4. Followed by `git fetch --force origin`
-4. `git --work-tree=/var/www/html --git-dir=/home/_username_/Desktop/htaccess/.git checkout -f` 
-5. `git --work-tree=/var/www/html checkout -f`
-6. Now we will set up a crontab rule to, simply put, pull changes at a specific interval. On your webserver enter `sudo crontab -e` copy and paste this command on a new line `0 */1 * * * cd /home/username/htaccess/htaccess.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in /var/www/. Change the timing based on your needs. Now you can set this repository as your location inside the CultURIze app, depending on the timing your URI's should be live no more than an hour later. 
+5. `git --work-tree=/var/www/html checkout -f` 
+6. Now we will set up a crontab rule to, simply put, pull changes at a specific interval. On your webserver enter `sudo crontab -e` copy and paste this command on a new line `0 */1 * * * cd htaccess/htaccess.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in /var/www/. Change the timing based on your needs. Now you can set this repository as your location inside the CultURIze app, depending on the timing your URI's should be live no more than an hour later. 
 
 
 
