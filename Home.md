@@ -18,7 +18,7 @@ Depending on the IT-resources available, collection administrators may choose to
 ## Where do I start?
 Setting up and running a CultURIze workflow takes six steps: 
 * Define the domain and numbering [scheme](https://github.com/PACKED-vzw/CultURIze/wiki/Define-a-Persistent-URI-Scheme) for your persistent URIs.
-* Set up a [webserver](https://github.com/PACKED-vzw/CultURIze/wiki/Set-Up-a-Webserver).
+* Set up a [webserver](https://github.com/PACKED-vzw/CultURIze/wiki/Set-Up-The-Webserver).
 * Set up a [code repository](https://github.com/PACKED-vzw/CultURIze/wiki/Set-Up-a-Code-Repository) and link it to your webserver.
 * Record the persistent URIs in a [spreadsheet](https://github.com/PACKED-vzw/CultURIze/wiki/Create-a-Spreadsheet).
 * Download and [install](https://github.com/PACKED-vzw/CultURIze/wiki/App-Installation-Instructions) the desktop application and use it to turn your spreadsheet into a [server configuration file](App-Tutorial) and push it to your code repository. The repository will automatically update the URIs on the webserver.
