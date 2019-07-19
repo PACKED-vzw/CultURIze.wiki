@@ -71,7 +71,7 @@ Keep in mind that you have to be the owner of the repository you are pushing to.
 ### Requirements
 * Access to a webserver with admin permissions (tested on Ubuntu)
 
-Clone the ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) repository to your webserver. Follow the 
+Clone the ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) repository to your webserver.
 
 1. Install Docker. 
 Choose the right version for your system https://docs.docker.com/install/ 
