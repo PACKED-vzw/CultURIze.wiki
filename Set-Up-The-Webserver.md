@@ -68,78 +68,132 @@ Keep in mind that you have to be the owner of the repository you are pushing to.
 [[https://github.com/PACKED-vzw/CultURIze/blob/master/doc/images/circlecijobdetails.png|alt=circlecijobstatus]]
 
 ## Docker ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
-### Requirements
-* Access to a webserver with admin permissions (tested on Ubuntu)
+## Requirements 
 
-Clone the ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) repository to your webserver.
+### Github account
+https://github.com/join
 
-1. Install Docker. 
+### Git 
+Get [git](https://git-scm.com/downloads)
+
+### Clone this [repository](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker) to your webserver
+
+
+### Docker installed. 
 Choose the right version for your system https://docs.docker.com/install/ 
 
-2. Install Docker compose https://docs.docker.com/compose/install/ 
+### Docker-Compose installed 
+https://docs.docker.com/compose/install/ 
 
-3. Either add your user to the docker group on the system or run every next docker command in this README as sudo. To add your user to the docker group run `sudo usermod -aG docker your-user`. 
+### Configuration
+Before starting:
+Either add your user to the docker group on the system or run every next docker command in the README as sudo. To add your user to the docker group run `sudo usermod -aG docker $USER`. 
 
-4. Clone this repository `git clone https://github.com/PACKED-vzw/CultURIze-Back-End-Docker` on your web-server. And enter the "Culturize-Back-End-Docker" directory.
+1. Fork this repository to your account.
 
-5. Run the `docker-compose build` command to create the docker containers. 
+1. Clone the repository `git clone https://github.com/username/CultURIze-Back-End-Docker` on your web-server. And enter the "Culturize-Back-End-Docker" directory.
 
-6. Start the docker containers with `docker-compose up -d`
+### Nginx or Apache ?
+Depending on what webserver you are running, choose the right configuration.
 
-7. Configure your Apache/Nginx to redirect a webhook url to the localhost:8000 and configure all traffic which is not /github/ towards our new redirection file uploaded from github. 
+### Nginx
 
-For Nginx:
-Make a new configuration file in `/etc/nginx/sites-available/` and name it culturize.conf with these contents
+1. Remove or rename the default configuration file for Nginx `(/etc/nginx/sites-enables/default.conf)` if doing this set-up for the first time.
 
-```
-server {
-    listen 80;
-    listen [::]:80;
 
-    location /github/ {
-            proxy_pass http://127.0.0.1:8000/;
-    }
+- `sudo rm /etc/nginx/sites-enabled/default.conf`
+or
 
-    location / {
-           proxy_pass http://127.0.0.1:801/;
-    }
-} 
-```          
-Create symbolic link from /etc/nginx/sites-available to /etc/nginx/sites-enabled/
-```
-cd /etc/nginx/sites-enabled
-sudo ln -s ../sites-available/culturize.conf .
-``` 
+- `sudo mv /etc/nginx/sites-enabled/default.conf /etc/nginx/sites-enabled/default.conf.bak`
 
-For Apache2:
-Make a new configuration file in `/etc/apache2/sites-available` and name it culturize.conf with thesse contents
-```
-<VirtualHost *:80>
-    ProxyPreserveHost On
-    ProxyRequests Off
 
-    ProxyPass /github/ http://127.0.0.1:8000/
-    ProxyPassReverse /github/ http://127.0.0.1:8000/
+2. place the configuration file found in this repository (/CultURIze-Back-End-Docker/docs/nginx-conf/)  in `/etc/nginx/sites-available/` directory on your webserver. 
 
-    ProxyPass / http://127.0.0.1:801/
-    ProxyPassReverse / http://127.0.0.1:801/
-</VirtualHost>
+- `sudo mv /home/user/CultURIze-Back-End-Docker/tree/master/docs/nginx-conf/culturize.conf /etc/nginx/sites-available/`
 
-```
-Create symbolic link from /etc/apache2/sites-available to /etc/apache2/sites-enabled/ 
-```
-cd /etc/apache2/sites-enabled
-sudo ln -s ../sites-available/culturize.conf .
-``` 
-> Note, for Apache, enable http_proxy mod by running `a2enmod proxy` abd `a2enmod proxy_http` in your terminal
+3. Create symbolic link from /etc/nginx/sites-available to /etc/nginx/sites-enabled/ like so:
 
-> Note, do not forget to remove the default configuration file for Nginx/Apache if doing a fresh install. 
+- `cd /etc/nginx/sites-enabled`
+- `sudo ln -s ../sites-available/culturize.conf .`
+    
+4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers. 
 
-7. Our next step is to add our newly created webhook `http://SERVER_IP/github/` to github. 
+5. Start the docker containers with `docker-compose up -d`
+
+ <!-- (configure your Apache/Nginx to redirect a webhook url to the localhost:8000 and configure all traffic which is not /github/ towards our new redirection file uploaded from github.)
+-->
+
+### Apache
+
+1. Remove or rename the default configuration file for Apache2 `(/etc/apache2/sites-enables/000-default.conf)` 
+
+- `sudo rm /apache2/sites-enabled/000-default.conf`
+or
+
+- `sudo mv /etc/apache2/sites-enabled/000-default.conf /etc/nginx/sites-enabled/000-default.conf.bak`
+
+2. Place the configuration file found in this repository (/CultURIze-Back-End-Docker/docs/apache2-conf/)  in `/etc/apache2/sites-available/` directory on your webserver. 
+- `sudo mv /home/user/CultURIze-Back-End-Docker/tree/master/docs/apache-conf/culturize.conf /etc/apache2/sites-available/`
+
+3. Create symbolic link from /etc/apache2/sites-available to /etc/apache2/sites-enabled/ 
+
+- `cd /etc/apache2/sites-enabled`
+- `sudo ln -s ../sites-available/culturize.conf .`
+ 
+4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers. 
+
+5. Start the docker containers with `docker-compose up -d`
+
+
+### For Apache, enable http_proxy mod:
+By running `a2enmod proxy` abd `a2enmod proxy_http` in your terminal
+[More information](https://www.digitalocean.com/community/tutorials/how-to-rewrite-urls-with-mod_rewrite-for-apache-on-ubuntu-16-04)
+
+- `sudo cp /home/user/CultURIze-Back-End-Docker/tree/master/docs/nginx-conf/culturize.conf /etc/nginx/sites-available/`
+
+3. Create symbolic link from /etc/nginx/sites-available to /etc/nginx/sites-enabled/ like so:
+
+- `cd /etc/nginx/sites-enabled`
+- `sudo ln -s ../sites-available/culturize.conf .`
+    
+4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers. 
+
+5. Start the docker containers with `docker-compose up -d`
+
+ <!-- (configure your Apache/Nginx to redirect a webhook url to the localhost:8000 and configure all traffic which is not /github/ towards our new redirection file uploaded from github.)
+-->
+
+### Apache
+
+1. Remove or rename the default configuration file for Apache2 `(/etc/apache2/sites-enables/000-default.conf)` 
+
+- `sudo rm /apache2/nginx/sites-enabled/000-default.conf`
+or
+
+- `sudo mv /etc/apache2/sites-enabled/000-default.conf /etc/nginx/sites-enabled/000-default.conf.bak`
+
+2. Place the configuration file found in this repository (/CultURIze-Back-End-Docker/docs/apache2-conf/)  in `/etc/nginx/sites-available/` directory on your webserver. 
+- `sudo cp /home/user/CultURIze-Back-End-Docker/tree/master/docs/nginx-conf/culturize.conf /etc/nginx/sites-available/`
+
+3. Create symbolic link from /etc/apache2/sites-available to /etc/apache2/sites-enabled/ 
+
+- `cd /etc/apache2/sites-enabled`
+- `sudo ln -s ../sites-available/culturize.conf .`
+ 
+4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers. 
+
+5. Start the docker containers with `docker-compose up -d`
+
+### Note, for Apache, enable http_proxy mod:
+By running `a2enmod proxy` abd `a2enmod proxy_http` in your terminal
+
+### Configuring the Webhook
+
+Our next step is to add our newly created webhook `http://SERVER_IP/github/` to github. 
 To achieve this, go to your github project, in the project menu navigate to settings.
 Then in the your settings menu, situated on the left of the screen, select webhooks
 then 'add a webhook'. On this page you can fill in:
- * **payload url :** with your newly created webhook url `http://SERVER_IP/github`
+ * **payload url :** with your newly created webhook url `http://SERVER_IP/github/`
  * **content-type :** can be set to `application/json`
  * **secret :** may be left empty
  * **Which events would you like to trigger this webhook? :** set this to 'just push events'
@@ -190,11 +244,10 @@ For Apache2:
 -->
 
 ****
-### Remove the Docker configuration
+## Removing the configuration
 1. Run the command `docker-compose stop` inside the repository folder of the culturize docker
 2. Run the command `docker-compose rm` inside the repository folder
 3. Run the command `docker-compose rmi` inside the repository folder
-
 
 ## Unix + git + crontab
 ### (Documentation under construction and prone to change)
