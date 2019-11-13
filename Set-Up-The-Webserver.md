@@ -70,19 +70,18 @@ Keep in mind that you have to be the owner of the repository you are pushing to.
 ## Docker ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
 ## Requirements 
 
-### Github account
+* Github account
 https://github.com/join
 
-### Git 
+* Git 
 Get [git](https://git-scm.com/downloads)
 
-### Clone this [repository](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker) to your webserver
+* Clone this [repository](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker) to your webserver
 
-
-### Docker installed. 
+* Docker
 Choose the right version for your system https://docs.docker.com/install/ 
 
-### Docker-Compose installed 
+* Docker-Compose 
 https://docs.docker.com/compose/install/ 
 
 ### Configuration
