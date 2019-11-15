@@ -220,12 +220,14 @@ It might not be the most elegant solution in the list, but it is dirt simple and
 * Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
 * Access to a terminal window
 
-1. First setup an empty repository on your GitHub account and name it htaccess. 
-2. Clone it to your home folder on the web-server, but use the `-b` (bare), `clone -b  https:github.com/username/htaccess` we will set a working directory later. This is so the new files will automatically end up in the `/var/www/` directory.
-3. change to your htaccess directory `cd /$HOME/htaccess.git/`
-4. Followed by `git fetch --force origin`
-5. `git --work-tree=/var/www/html checkout -f` 
-6. Now we will set up a crontab rule to, simply put, pull changes at a specific interval. On your webserver enter `sudo crontab -e` copy and paste this command on a new line `0 */1 * * * cd htaccess/htaccess.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in /var/www/. Change the timing based on your needs. Now you can set this repository as your location inside the CultURIze app, depending on the timing your URI's should be live no more than an hour later. 
+1. Clone the git repository (where you will upload your PIDs) to the home folder on the webserver with the following command: `clone -b  https:github.com/username/htaccess` 
+2. Go into your local repository folder with `cd ~/$repofolder`
+4. Make a connection with the remote (online) repository by typing `git fetch --force origin`
+5. Create a working tree so that your files on GitHub automatically be placed in the `www`-folder of your webserver. Type `git --work-tree=/var/www/html checkout -f` 
+6. Set up a crontab rule. This will at a specified interval pull the changes on GitHub into your local folder and place it on the folder of your webserver. You'll do this by creating crontab rules that will periodically be executed by the server. 
+    - create a crontab rule by typing `sudo crontab -e` in the terminal
+    - next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd htaccess/htaccess.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in /var/www/.
+    - (to do: meer uitleg over de crontab en uitleg wat dat commando nu precies betekent, maw HOE zie je dat bovenstaande ieder uur uitgevoerd wordt? (en waarom werd niet voor het eenvoudigere @hourly, @daily, @weekly, etc. gekozen?)
 
 
 
