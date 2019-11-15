@@ -226,8 +226,5 @@ It might not be the most elegant solution in the list, but it is dirt simple and
 5. Create a working tree so that your files on GitHub automatically be placed in the `www`-folder of your webserver. Type `git --work-tree=/var/www/html checkout -f` 
 6. Set up a crontab rule. This will at a specified interval pull the changes on GitHub into your local folder and place it on the folder of your webserver. You'll do this by creating crontab rules that will periodically be executed by the server. 
     - create a crontab rule by typing `sudo crontab -e` in the terminal
-    - next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd htaccess/htaccess.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in /var/www/.
+    - next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in `/var/www/`.
     - (to do: meer uitleg over de crontab en uitleg wat dat commando nu precies betekent, maw HOE zie je dat bovenstaande ieder uur uitgevoerd wordt? (en waarom werd niet voor het eenvoudigere @hourly, @daily, @weekly, etc. gekozen?)
-
-
-
