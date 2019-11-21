@@ -2,15 +2,15 @@
 
 ## What is cultURIze
 
-A way to help collection administrators [persistently identify collection items on the web](About-CultURIze.md).
+A way to help collection administrators [persistently identify collection items on the web](About-CultURIze).
 
 ## Who needs CultURIze
 
-[Registrars, curators and managers](CultURIze-Audience.md) of small or medium cultural heritage collections.
+[Registrars, curators and managers](CultURIze-Audience) of small or medium cultural heritage collections.
 
 ## How does it work
 
-CultURIze is a [four-step process](CultURIze-Idea.md) to create a persistent URI for a collection item:
+CultURIze is a [four-step process](CultURIze-Idea) to create a persistent URI for a collection item:
 
 1. record the persistent URI and the corresponding webresource in a spreadsheet,
 2. turn the spreadsheet into a server configuration file with the help of the cultURIze app,
@@ -21,12 +21,12 @@ Depending on the IT-resources available, collection administrators may choose to
 
 ## Where do I start?
 
-After [downloading and installing CultURIze](App-Installation-Instructions.md), setting up and running a workflow takes six steps:
+After [downloading and installing CultURIze](App-Installation-Instructions), setting up and running a workflow takes six steps:
 
-1. Define the domain and numbering [scheme](Define-a-Persistent-URI-Scheme.md) for your persistent URIs.
-2. Record the persistent URIs in a [spreadsheet](Create-a-Spreadsheet.md).
-3. Set up a [code repository](Set-Up-a-Code-Repository.md).
-4. Use CultURIze to turn your spreadsheet into a [server configuration file](Tutorial-for-using-CultURIze.md) and push it to your code repository.
-5. Configure a [webserver](Configuring-your-webserver.md) so that it will automatically create and update the URIs on the webserver.
+1. Define the domain and numbering [scheme](Define-a-Persistent-URI-Scheme) for your persistent URIs.
+2. Record the persistent URIs in a [spreadsheet](Create-a-Spreadsheet).
+3. Set up a [code repository](Set-Up-a-Code-Repository).
+4. Use CultURIze to turn your spreadsheet into a [server configuration file](Tutorial-for-using-CultURIze) and push it to your code repository.
+5. Configure a [webserver](Configuring-your-webserver) so that it will automatically create and update the URIs on the webserver.
 
 Repeat steps 2 and 4 every time you add a persistent URI or change the URL of a webresource.
