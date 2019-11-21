@@ -15,7 +15,7 @@ For now we support nginx apache webservers through automated solutions like dock
 * Install [Docker](https://docs.docker.com/install/)
 
 
-* Install [Docker-Compose] https://docs.docker.com/compose/install/ 
+* Install [Docker-Compose](https://docs.docker.com/compose/install/)
 
 ### Configuration
 Before starting:
