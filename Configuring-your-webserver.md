@@ -1,21 +1,21 @@
-For now we support nginx and apache through automated solutions, docker-image and a crontab configuration.
+For now we support nginx apache webservers through automated solutions like docker and a crontab configuration.
+
 
 ## Docker ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
 ## Requirements 
 
-* Github account
-https://github.com/join
+* [GitHub account](https://github.com/join)
 
-* Git 
-Get [git](https://git-scm.com/downloads)
+
+* [Git](https://git-scm.com/downloads)
+
 
 * Clone this [repository](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker) to your webserver
 
-* Docker
-Choose the right version for your system https://docs.docker.com/install/ 
+* Install [Docker](https://docs.docker.com/install/)
 
-* Docker-Compose 
-https://docs.docker.com/compose/install/ 
+
+* Install [Docker-Compose] https://docs.docker.com/compose/install/ 
 
 ### Configuration
 Before starting:
@@ -143,15 +143,19 @@ For Apache2:
 2. Run the command `docker-compose rm` inside the repository folder
 3. Run the command `docker-compose rmi` inside the repository folder
 
+#### Pros and Cons:
+- The docker configuration can be installed alongside an already running webserver and is easy to remove
+- If not installed only docker and docker-compose should be installed. 
+
+
 ## Unix + git + crontab
 ### (Documentation under construction and prone to change)
 ### Requirements
 It might not be the most elegant solution in the list, but it is dirt simple and it works. 
 
-* Unix (Mac & Ubuntu tested)
-* GitHub account
+* [GitHub account](https://github.com/join)
+* [Git](https://git-scm.com/downloads)
 * Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
-* Access to a terminal window
 
 1. Clone the git repository (where you will upload your PIDs) to the home folder on the webserver with the following command: `clone -b  https:github.com/username/htaccess` 
 2. Go into your local repository folder with `cd ~/$repofolder`
@@ -161,3 +165,9 @@ It might not be the most elegant solution in the list, but it is dirt simple and
     - create a crontab rule by typing `sudo crontab -e` in the terminal
     - next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in `/var/www/`.
     - (to do: meer uitleg over de crontab en uitleg wat dat commando nu precies betekent, maw HOE zie je dat bovenstaande ieder uur uitgevoerd wordt? (en waarom werd niet voor het eenvoudigere @hourly, @daily, @weekly, etc. gekozen?)
+
+#### Pros and cons:
+* Only uses standard unix tool that should be available on every webserver
+*  Quick and dirty, dirty being the fact the crontab keeps sending requests to github even when nothing has changed in the repo
+
+
