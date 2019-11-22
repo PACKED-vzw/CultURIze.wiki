@@ -1,4 +1,4 @@
-'''[/PACKED-vzw/CultURIze/wiki/Home Home]'''
+'''[Home Home]'''
 ====CultURIze====
 : '''[/PACKED-vzw/CultURIze/wiki/About-CultURIze About]'''
 : '''[/PACKED-vzw/CultURIze/wiki/CultURIze-Audience Audience]'''
@@ -8,5 +8,5 @@
 : '''[/PACKED-vzw/CultURIze/wiki/Create-a-Spreadsheet 2. Creating a Spreadsheet]'''
 : '''[/PACKED-vzw/CultURIze/wiki/Set-Up-a-Code-Repository 3. Setting Up a Code Repository]'''
 : '''[/PACKED-vzw/CultURIze/wiki/App-Installation-Instructions 4. Installing the Desktop Application]'''
-: '''[/PACKED-vzw/CultURIze/wiki/App-Tutorial 5. Using the Desktop Application]'''
+: '''[Tutorial-for-using-CultURIze 5. Using the Desktop Application]'''
 : '''[/PACKED-vzw/CultURIze/wiki/Configuring-your-webserver 6. Configuring your webserver]'''
