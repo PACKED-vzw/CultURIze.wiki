@@ -13,3 +13,5 @@ Now you can follow the instructions:
    You'll probably want to have the changes live as soon as possible once the server is updated. For that, you can setup CI solution such as [CircleCI](https://circleci.com/docs/2.0/) or Unix and `crontab`. **Also:** Don't forget [to allow mod_rewrite on your Apache server!](https://www.digitalocean.com/community/tutorials/how-to-rewrite-urls-with-mod_rewrite-for-apache-on-ubuntu-16-04). Follow the instructions as in [Set Up a Webserver](./Set-Up-The-Webserver.md)
 
 ## Using Circle CI to automate updating a .htaccess file
+
+![settings organisation GitHub page](images/org_settings.png)
