@@ -1,57 +1,83 @@
+# Using the Desktop Application
+
 ## Introduction
-Culturize is a tool for museum administrators to gather and share information about
-their collection in a sustainable way. With Culturize, museum administrators can identify
-each piece of their collection on the web. This way they can share information about
-objects with their community. This tool is useful for administrators of small or medium
-heritage collections.
 
-## Step by step tutorial
-With our desktop application you have control over the entire work-chain. Control does not
-mean you have to do everything yourself ! You can decide to outsource any step of the
-process if you prefer to delegate. Here is a step by step guide on how to use the ‘culturize’
-tool and more infomation about each of the 4 steps component.
+Culturize is a tool for museum administrators to gather and share information about their collection in a sustainable way. With CultURIze, museum administrators can identify each piece of their collection on the web. This way they can share information about objects with their community. This tool is useful for administrators of small or medium heritage collections.
 
-### Stap 1: Install the program
-Install the program on your computer and open it. You should now see the login screen. 
+## Preconditions
 
-### Step 2: Login
-If you already have a GitHub account, click on _Sign-in_ to login and continue, else, click on
-_Create one!_ to create one (this will open a link in your browser). Fill in your credentials.
+* [A CSV for your PIDs is created](Create-a-Spreadsheet)
+* [The CultURIze application is installed and configured](App-Installation-Instructions)
+* [A code repository is created](Set-Up-a-Code-Repository)
+* You have a [GitHub account](https://github.com/join)
+
+## Usage
+
+The CultURIze tool is a desktop application that will convert CSV files containing links between PIDs and URLs into server configuration files (`.htaccess`). The files will be pushed to GitHub via the [GitHub API](https://developer.github.com/v3/).
+
+The first time you use CultURIze, you must sign in. From then on, you can upload PIDs to your GitHub repository. As long as you do not log out or reset the app, you can continue to use CultURIze without having to log in; Even if you close the app and open it again.
+
+You can skip step 1 and 2 if you already signed in once and didn’t log out.
+
+### Step 1: Get a GitHub personal access token
+
+You need a GitHub personal access token to sign into CultURIze.
+
+![login](images/login_empty.png)
+
+* Go to [the page to create a GitHub personal access token](https://github.com/settings/tokens/new). It’s possible that you need to sign in.
+* Enter CultURIze under note and tick _repo_ as scope. This means that you give CultURIze the permission to upload data to the GitHub repositories to which you have write access.
+  ![generate personal access token](images/personal_access_token.png)
+* Next, push the button to generate your token.
+* Your token should be displayed. Copy it somewhere if you wish to reuse it (e.g. to sign in again after you’ve signed out or reset the app). You won’t be able to see the token again after closing the page.
+
+### Step 2: Sign in
+
+Paste your token into the textfield saying _Enter access token_ and sign in.
+
+![sign in with token](images/sign_in.png)
 
 ### Step 3: Upload CSV-files
 
-If you logged in succesfully, you can use the main menu. The purpose of this menu is uploading the CSV-files that will be converted to htaccess-files. 
+When you are signed in, you will see a form that you need to complete. Fill out the required fields.
 
-#### Minimal configurations
+![CultURIze empty fields](images/empty_fields.png)
 
-Fill out the required fields:
+#### CSV
 
-##### 1. CSV file path
+Choose the CSV - or enter the path of the CSV - that should be converted into a server configuration file.
 
-This is the path to the CSV-format file (= excel/spreadsheet file) that should be converted.
+#### Subdirectory (optional)
 
-##### 2. Subdirectory
+The subdirectory is the folder on the GitHub repository to which the server configuration file will be pushed. The subdirectory appears in the persistent URI like this: `http://domainnameofserver/subdirectory/documenttype/PID`. You can also create a sub-subdirectory by separating the two directories with a "/". The persistent URI will then look like the following: `http://domainnameofserver/subdirectory/subsubdirectory/documenttype/PID`.
 
-This is the directory on the GitHub repository to which the htaccess-files will be pushed. A default value for this subdirectory can be configured in the configuration file of the program. We highly recommend configuring a default path, at least to the level of each museum. Also, writing a new htaccess-file to a subdirectory will override an older htaccess- file if present. This means that selecting an appropriate subdirectory is very important.
-
-The subdirectory appears in the persistent URI like this: `http://domainnameofserver/subdirectory/documenttype/PID`
-
-You can also create a sub-subdirectory. It appears in the persistent URI like this: `http://domainnameofserver/subdirectory/subsubdirectory/documenttype/PID`
+CultURIze turns a CSV into a file with _.htaccess_ as filename. If you define persistent URI’s in different CSV-files, then it is important to enter a subdirectory. Otherwise, all your previously uploaded CSV files will be overwritten.
 
 Notation rules for a subdirectory:
+
 * use normal language
-* no spaces are allowed
+* only letters (a-z), numbers (0-9), hyphens and underscores are allowed; no spaces
 * use a "/" between your subdirectory and your sub-subdirectory (example: "museum/event")
 * do not use "/" at the end
 
-##### 3. Push the changes to
+#### Upload to
 
-This is the URL of the GitHub repository to which the htaccess-files should be pushed, e.g. `https://github.com/PACKED-vzw/CultURIze`
+Enter in this field the URL of the GitHub repository to which the htaccess-file should be pushed. The URL of a GitHub repository has always following pattern: `https://github.com/{name}/{repository}`, e.g. [https://github.com/PACKED-vzw/culturize_htaccess](https://github.com/PACKED-vzw/culturize_htaccess).
 
-#### Advanced configurations (optionally)
+Read more about repositories in [our tutorial about setting up a code repository](Set-Up-a-Code-Repository).
 
-If you are familiar with GitHub you can use advanced options, e.g. for testing purposes. You can access the advanced options by pushing the `+`-button.
+![CultURIze required fields](images/required_fields.png)
 
-### Step 4: Publish
+#### Advanced configurations (optional)
 
-Once you click `publish`, the upload process will start. A box will appear at the bottom describing what’s happening. When your htaccess file is published, a message will tell you how many records were uploaded. If an error occurs, an error message will be shown in stead. 
+If you are familiar with GitHub you can use advanced options, e.g. for testing purposes. You can access the advanced options by pushing the _Advanced_-button.
+
+### Step 4: Upload
+
+Once you click _Upload_, the upload process will start. A box will appear at the bottom describing what’s happening. When your `.htaccess`-file is published, a message will tell you how many records were uploaded. If an error occurs, an error message will be shown instead.
+
+![CultURIze uploaded](images/uploaded.png)
+
+When the upload is finished, you should see in the GitHub repository a folder with the name of subdirectory and a .htaccess-file in the folder.
+
+![.htaccess on GitHub](images/uploaded_github.png)
