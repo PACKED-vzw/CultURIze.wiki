@@ -19,5 +19,6 @@
 - On the Configuring extra options window, leave all options checked
 - Finally click the “Install” button
 - Once completed, you can check the option to Launch Git Bash if you want to open a Bash command line or, if you selected the Windows command line, run Git from the Windows command line.
+
 *Source: https://www.computerhope.com/issues/ch001927.htm*
 

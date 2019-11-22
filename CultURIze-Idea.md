@@ -1,22 +1,22 @@
-A Culturize workflow usually has 4 different components:
-1. The CSV-file in which links between the PIDs and the URLs.
-2. The tool made during Osoc18 that converts the CSV-file to htaccess files and interacts with
+The CultURIze workflow has usually 4 different components:
+
+1. A CSV-file in which links between the PIDs and the URLs are defined.
+2. The CultURIze desktop tool converts the CSV-file into a server configuration file (`.htaccess`) and interacts with
 GitHub.
-3. The GitHub repository that stores the htaccess files
-4. The server (that might use a CI tool to listen to the repository and pull in changes) which
-executes the redirections.
-The beauty of the solution we developed is that control of each of these components is independent.
-This way it is possible to outsource any component to different organizations.
+3. A GitHub repository that stores the configuration files
+4. An Apache server that gets the configuration files periodically from the GitHub repository and executes the redirections.
+
+The control of each of these components is independent from the configuration files. This makes it possible to outsource any component to different organizations.
+
 ## 1. CSV-file
 In the CSV-file users maintain the link between PID’s and URL’s, this creates the possibility of linking data to a persistent URI that will be activated by the tool. The columns of the CSV file should look like this:
+
 * PID
 * Document type (optional)
 * URL
 * Enabled (optional)
 
-More columns can be added but will be ignored by the culturize application. The CSV-file will mostly be
-edited by personnel of the museum itself, they can use a trusted excel-environment to modify the CSV-
-file and this way keep the links to which the persistent URI’s redirect up to date.
+More columns can be added but will be ignored by the culturize application. The CSV-file will mostly beedited by personnel of the museum itself, they can use a trusted excel-environment to modify the CSV-file and this way keep the links to which the persistent URI’s redirect up to date.
 
 ## 2. Culturize tool
 
@@ -31,6 +31,7 @@ explanation of the tool can be found in the flow.pdf file.
 The GitHub repository is used to store the .htaccess files used for the redirections. The repository should be maintained by a person with knowledge of git and the git workflow. His/her task would mainly be revising and accepting pull requests of new/updated htaccess files into the repository. This component will probably be outsourced by museums who don’t have people with these skills in their ranks. It is easyto centralize this part for multiple museums. It is however also possible for a museum to maintain their own repository if they wish to.
 
 ## 4. Redirection server
+
 The server will handle redirection of the persistent URI’s to their respective URL’s. Culturize uses
 .htaccess files. This means an apache server is required. The server watches a GitHub repository using a
 continuous integration service (for example CircleCI https://circleci.com/docs/2.0/). This way the server detects incoming changes to repository, pulls and immediately deploys the changes. Provision and
