@@ -1,5 +1,3 @@
-# App Installation Instructions
-
 ## Requirements
  * [git](https://git-scm.com/)
  * [Github account](https://github.com/join)
