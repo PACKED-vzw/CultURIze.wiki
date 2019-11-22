@@ -4,11 +4,13 @@
 
 * [git](https://git-scm.com/downloads)
 
-## 1. Download git
+## Installing and configuring git
+
+### 1. Download git
 
 * Download [git for Windows](https://git-scm.com/download/win)
 
-## 2. Install git
+### 2. Install git
 
 (During installation of git on windows, leave all default option checked.)
 

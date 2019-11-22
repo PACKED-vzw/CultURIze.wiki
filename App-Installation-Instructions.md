@@ -3,13 +3,15 @@
 * [git](https://git-scm.com/)
 * [Github account](https://github.com/join)
 
-## 1. Install git
+## Installing CultURIze
+
+### 1. Install git
 
 * [Git for Windows](https://github.com/PACKED-vzw/CultURIze/wiki/Installing-git-on-Windows)
 * [Git for Mac Os X](https://git-scm.com/download/mac)
 * [Git for Linux](https://git-scm.com/download/linux)
 
-## 2. Configure git
+### 2. Configure git
 
 After installing git on your system you will need to configure it before first use:
 
@@ -21,6 +23,6 @@ After installing git on your system you will need to configure it before first u
 
 Once above commands are entered correctly Culturize is ready to be used.
 
-## 3. Download CultURIze
+### 3. Download CultURIze
 
 [Download the Culturize application](https://github.com/PACKED-vzw/CultURIze/releases)
