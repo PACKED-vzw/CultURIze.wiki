@@ -1,6 +1,6 @@
 A code repository is like a folder for your project. Your project's repository contains all of your project's files and stores each file's revision history. You can also discuss and manage your project's work within the repository. For CultURIze, GitHub is used as platform for creating and managing repositories. You can own repositories individually, or you can share ownership of repositories with other people in an organization. In this tutorial, we’re going to create a repository for an organisation. 
 
-More information about repositories on [GitHub Help](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/about-repositories).
+Read more about repositories on [GitHub Help](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/about-repositories).
 
 ## 1. Create a GitHub account
 
@@ -32,7 +32,7 @@ If other members of your organisation will be creating and managing PIDs, you ne
 * And change the base permissions to _Write_.
   ![base permission organisation](images/base_permission.png)
 
-You can add other members by clicking Invite someone under People.
+You can add other members by clicking _Invite someone_ under _People_.
 ![invite members](images/github_invite.png)
 
 ## 4. Create a GitHub Repository
