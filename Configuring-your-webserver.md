@@ -1,8 +1,8 @@
 For now we support nginx apache webservers through automated solutions like docker and a crontab configuration.
 
 
-## Docker ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) 
-## Requirements 
+## Docker ([Culturize-Back-End-Docker](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker))
+## Requirements
 
 * [GitHub account](https://github.com/join)
 
@@ -19,7 +19,7 @@ For now we support nginx apache webservers through automated solutions like dock
 
 ### Configuration
 Before starting:
-Either add your user to the docker group on the system or run every next docker command in the README as sudo. To add your user to the docker group run `sudo usermod -aG docker $USER`. 
+Either add your user to the docker group on the system or run every next docker command in the README as sudo. To add your user to the docker group run `sudo usermod -aG docker $USER`.
 
 1. Fork this repository to your account.
 
@@ -39,7 +39,7 @@ or
 - `sudo mv /etc/nginx/sites-enabled/default.conf /etc/nginx/sites-enabled/default.conf.bak`
 
 
-2. place the configuration file found in this repository (/CultURIze-Back-End-Docker/docs/nginx-conf/)  in `/etc/nginx/sites-available/` directory on your webserver. 
+2. place the configuration file found in this repository (/CultURIze-Back-End-Docker/docs/nginx-conf/)  in `/etc/nginx/sites-available/` directory on your webserver.
 
 - `sudo mv /home/user/CultURIze-Back-End-Docker/tree/master/docs/nginx-conf/culturize.conf /etc/nginx/sites-available/`
 
@@ -47,8 +47,8 @@ or
 
 - `cd /etc/nginx/sites-enabled`
 - `sudo ln -s ../sites-available/culturize.conf .`
-    
-4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers. 
+
+4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers.
 
 5. Start the docker containers with `docker-compose up -d`
 
@@ -57,22 +57,22 @@ or
 
 ### Apache
 
-1. Remove or rename the default configuration file for Apache2 `(/etc/apache2/sites-enables/000-default.conf)` 
+1. Remove or rename the default configuration file for Apache2 `(/etc/apache2/sites-enables/000-default.conf)`
 
 - `sudo rm /apache2/sites-enabled/000-default.conf`
 or
 
 - `sudo mv /etc/apache2/sites-enabled/000-default.conf /etc/nginx/sites-enabled/000-default.conf.bak`
 
-2. Place the configuration file found in this repository (/CultURIze-Back-End-Docker/docs/apache2-conf/)  in `/etc/apache2/sites-available/` directory on your webserver. 
+2. Place the configuration file found in this repository (/CultURIze-Back-End-Docker/docs/apache2-conf/)  in `/etc/apache2/sites-available/` directory on your webserver.
 - `sudo mv /home/user/CultURIze-Back-End-Docker/tree/master/docs/apache-conf/culturize.conf /etc/apache2/sites-available/`
 
-3. Create symbolic link from /etc/apache2/sites-available to /etc/apache2/sites-enabled/ 
+3. Create symbolic link from /etc/apache2/sites-available to /etc/apache2/sites-enabled/
 
 - `cd /etc/apache2/sites-enabled`
 - `sudo ln -s ../sites-available/culturize.conf .`
- 
-4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers. 
+
+4. Run the `docker-compose build` command from inside the cloned repository to create the docker containers.
 
 5. Start the docker containers with `docker-compose up -d`
 
@@ -83,7 +83,7 @@ By running `a2enmod proxy` abd `a2enmod proxy_http` in your terminal
 
 ### Configuring the Webhook
 
-Our next step is to add our newly created webhook `http://SERVER_IP/github/` to github. 
+Our next step is to add our newly created webhook `http://SERVER_IP/github/` to github.
 To achieve this, go to your github project, in the project menu navigate to settings.
 Then in the your settings menu, situated on the left of the screen, select webhooks
 then 'add a webhook'. On this page you can fill in:
@@ -99,8 +99,8 @@ To check if it works you can push a change to your repository and you should not
 on the server in your repository the folder apache-htaccess getting filled with information.
 <!--
 8. Our last step is to configure all traffic which is not /github/ towards our new redirection file uploaded
- from github. 
- 
+ from github.
+
 
 For nginx:
 You can do this by adding the following lines to the file `/etc/nginx/conf.d/culturize.conf`. This rule forwards all traffic which is not /github/ towards
@@ -145,23 +145,23 @@ For Apache2:
 
 #### Pros and Cons:
 - The docker configuration can be installed alongside an already running webserver and is easy to remove
-- If not installed only docker and docker-compose should be installed. 
+- If not installed only docker and docker-compose should be installed.
 
 
 ## Unix + git + crontab
 ### (Documentation under construction and prone to change)
 ### Requirements
-It might not be the most elegant solution in the list, but it is dirt simple and it works. 
+It might not be the most elegant solution in the list, but it is dirt simple and it works.
 
 * [GitHub account](https://github.com/join)
 * [Git](https://git-scm.com/downloads)
 * Access to a [LAMP server](https://howtoubuntu.org/how-to-install-lamp-on-ubuntu) (MySQL and PHP are not mandatory for this setup)
 
-1. Clone the git repository (where you will upload your PIDs) to the home folder on the webserver with the following command: `clone -b  https:github.com/username/htaccess` 
+1. Clone the git repository (where you will upload your PIDs) to the home folder on the webserver with the following command: `clone -b  https:github.com/username/htaccess`
 2. Go into your local repository folder with `cd ~/$repofolder`
 4. Make a connection with the remote (online) repository by typing `git fetch --force origin`
-5. Create a working tree so that your files on GitHub automatically be placed in the `www`-folder of your webserver. Type `git --work-tree=/var/www/html checkout -f` 
-6. Set up a crontab rule. This will at a specified interval pull the changes on GitHub into your local folder and place it on the folder of your webserver. You'll do this by creating crontab rules that will periodically be executed by the server. 
+5. Create a working tree so that your files on GitHub automatically be placed in the `www`-folder of your webserver. Type `git --work-tree=/var/www/html checkout -f`
+6. Set up a crontab rule. This will at a specified interval pull the changes on GitHub into your local folder and place it on the folder of your webserver. You'll do this by creating crontab rules that will periodically be executed by the server.
     - create a crontab rule by typing `sudo crontab -e` in the terminal
     - next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in `/var/www/`.
     - (to do: meer uitleg over de crontab en uitleg wat dat commando nu precies betekent, maw HOE zie je dat bovenstaande ieder uur uitgevoerd wordt? (en waarom werd niet voor het eenvoudigere @hourly, @daily, @weekly, etc. gekozen?)

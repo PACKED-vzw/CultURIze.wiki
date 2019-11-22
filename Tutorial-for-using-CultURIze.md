@@ -19,7 +19,7 @@ The first time you use CultURIze, you must sign in. From then on, you can upload
 
 You can skip step 1 and 2 if you already signed in once and didn’t log out.
 
-### Step 1: Get a GitHub personal access token
+### 1. Get a GitHub personal access token
 
 You need a GitHub personal access token to sign into CultURIze.
 
@@ -31,13 +31,13 @@ You need a GitHub personal access token to sign into CultURIze.
 * Next, push the button to generate your token.
 * Your token should be displayed. Copy it somewhere if you wish to reuse it (e.g. to sign in again after you’ve signed out or reset the app). You won’t be able to see the token again after closing the page.
 
-### Step 2: Sign in
+### 2. Sign in
 
 Paste your token into the textfield saying _Enter access token_ and sign in.
 
 ![sign in with token](images/sign_in.png)
 
-### Step 3: Upload CSV-files
+### 3. Upload CSV-files
 
 When you are signed in, you will see a form that you need to complete. Fill out the required fields.
 
@@ -72,7 +72,7 @@ Read more about repositories in [our tutorial about setting up a code repository
 
 If you are familiar with GitHub you can use advanced options, e.g. for testing purposes. You can access the advanced options by pushing the _Advanced_-button.
 
-### Step 4: Upload
+### 4. Upload
 
 Once you click _Upload_, the upload process will start. A box will appear at the bottom describing what’s happening. When your `.htaccess`-file is published, a message will tell you how many records were uploaded. If an error occurs, an error message will be shown instead.
 
