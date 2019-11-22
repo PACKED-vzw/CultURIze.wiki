@@ -23,7 +23,7 @@ More columns can be added but will be ignored by the culturize application. The 
 
 The CultURIze tool is a desktop application that will be used to convert the previously mentioned CSV files into server configuration files (`.htaccess`) that give instructions to an Apache Server to execute redirections. The files will be pushed to GitHub via the GitHub API. The application will probably be used by museum personnel but could also be used by only one maintainer of an organization. It’s up to the users to choose their workflow.
 
-A more detailed and technical explanation of the tool can be found [here](../../tree/master/doc/pdf/flow.pdf).
+A more detailed and technical explanation of the tool can be found [here](../tree/master/doc/pdf/flow.pdf).
 
 ## 3. GitHub repository
 
