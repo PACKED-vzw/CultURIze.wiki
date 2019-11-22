@@ -16,9 +16,9 @@
 After installing git on your system you will need to configure it before first use:
 
 * Open up your terminal. On windows this would be either “command prompt” or “Powershell”.
-* Type the two following commands to configure your Git username, where <your name> will be your GitHub username.
+* Type the two following commands to configure your Git username, where `<your name>` will be your GitHub username.
 `git config --global user.name "<your user name>"`
-* Next, enter your e-mail address by typing the following command, where <your e-mail> is your e-mail address.
+* Next, enter your e-mail address by typing the following command, where `<your e-mail>` is your e-mail address.
 `git config --global user.email "<your e-mail>"`
 
 Once above commands are entered correctly Culturize is ready to be used.
