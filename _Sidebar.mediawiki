@@ -1,5 +1,4 @@
-'''[/PACKED-vzw/CultURIze/wiki/Home Home]'''
-'''[/PACKED-vzw/CultURIze/wiki/Home Wiki]'''
+'''[/PACKED-vzw/CultURIze/wiki/Wiki Wiki]'''
 ====CultURIze====
 : '''[/PACKED-vzw/CultURIze/wiki/About-CultURIze About]'''
 : '''[/PACKED-vzw/CultURIze/wiki/CultURIze-Audience Audience]'''
