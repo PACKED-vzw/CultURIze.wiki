@@ -25,7 +25,8 @@ Either add your user to the docker group on the system or run every next docker 
 
 1. Clone the repository `git clone https://github.com/username/CultURIze-Back-End-Docker` on your web-server. And enter the "Culturize-Back-End-Docker" directory.
 
-### Nginx or Apache ?
+### Nginx or Apache
+
 Depending on what webserver you are running, choose the right configuration.
 
 ### Nginx
