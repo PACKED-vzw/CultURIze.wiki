@@ -32,13 +32,14 @@ _(Documentation under construction and prone to change)_
 
 #### Pros
 
-* Only uses standard unix tool that should be available on every webserver
+* Only uses standard unix tools that should be available on every webserver
 * Easy setup
 * Can be used with Nginx configuration files and Apache .htaccess files
 
 #### Cons
 
 * Quick and dirty, dirty being the fact the crontab keeps sending requests to GitHub even when nothing has changed in the repository
+* No live update of the PIDs
 
 ### Requirements
 
