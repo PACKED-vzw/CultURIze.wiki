@@ -28,7 +28,7 @@ Go to the README of the [CultURIze-Back-End-Docker repository](https://github.co
 
 _(Documentation under construction and prone to change)_
 
-### Pros and cons
+### Pros & Cons
 
 #### Pros
 
