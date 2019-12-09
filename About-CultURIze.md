@@ -34,4 +34,4 @@ With CultURIze:
 
 ## Development
 
-CultURIze started as a prototype created by four students of [Open Summer of Code 2018](https://2018.summerofcode.be/culturize.html) - Marie Devos, Pierre van Houtryve, Milena Vergara Santiago, Bert Schoovaerts - and their coach Brecht Van de Vyvere. In 2019, it has been further developed into a stable tool by Maxim Deuze, Douwe De Bock and PACKED employee Nastasia Vanderperren.
+CultURIze started as a prototype created by four students of [Open Summer of Code 2018](https://2018.summerofcode.be/culturize.html) - Marie Devos, Pierre van Houtryve, Milena Vergara Santiago, Bert Schoovaerts - and their coach Brecht Van de Vyvere. In 2019, it has been further developed into a stable tool by Maxim Deuze, Douwe De Bock and PACKED employees Nastasia Vanderperren and Lode Scheers.
