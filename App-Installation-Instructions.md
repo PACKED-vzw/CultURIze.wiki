@@ -25,4 +25,4 @@ Once above commands are entered correctly Culturize is ready to be used.
 
 ### 3. Download CultURIze
 
-[Download the Culturize application](https://github.com/PACKED-vzw/CultURIze/releases)
+[Download the Culturize application](../releases/latest)

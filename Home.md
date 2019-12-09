@@ -1,4 +1,4 @@
-![CulturizeLogo](https://github.com/PACKED-vzw/CultURIze/blob/master/static/assets/logo-culturize-klein.png)
+![CulturizeLogo](images/logo-culturize-klein.png)
 
 ## What is cultURIze
 
