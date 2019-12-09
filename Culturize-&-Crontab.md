@@ -1,6 +1,6 @@
 BAM
 
-<!---
+
 # Automate Culturize with Crontab
 
 ## Apache or Nginx Webserver
@@ -78,4 +78,3 @@ server {
 
 * Quick and dirty, dirty being the fact the crontab keeps sending requests to github even when nothing has changed in the repo.
 
--->     
