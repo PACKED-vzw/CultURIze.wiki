@@ -9,7 +9,7 @@
 
 ## Setup
 
-1. Clone the git repository (to where you will upload your PIDs) to the home folder on the webserver with the following command: `git clone -b  https:github.com/username/htaccess`
+1. Clone the git repository to the home folder on the webserver with the following command: `git clone -b  https:github.com/username/htaccess`
 2. Go into your local repository folder with `cd ~/$repofolder`
 3. Make a connection with the remote (online) repository by typing `git fetch --force origin`
 
