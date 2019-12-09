@@ -1,82 +1,66 @@
-BAM
+    # Automate Culturize with Crontab
 
-<!--
+    ## Requirements
 
-# Automate Culturize with Crontab
-
-## Apache or Nginx Webserver
-
-## Apache webserver
-
-### Requirements
-
-* [GitHub account](https://github.com/join)
-* [Git](https://git-scm.com/downloads)
-* Access to an apache webserver
-* An .htaccess file from the Culturize application (option apache)
-
-1. Clone the git repository (where you will upload your PIDs) to the home folder on the webserver with the following command: `clone -b  https:github.com/username/htaccess`
-2. Go into your local repository folder with `cd ~/$repofolder`
-4. Make a connection with the remote (online) repository by typing `git fetch --force origin`
-5. Create a working tree so that your files on GitHub automatically be placed in the `www`-folder of your webserver. Type `git --work-tree=/var/www/html checkout -f`
-6. Create a crontab rule.
-    * Open the crontab editor by executing `sudo crontab -e` in the terminal
-    * Next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` 
-    This will pull possible changes every hour from the remote repository and put the files in `/var/www/`.
-    * `Git fetch` will get download the changes from the server, `git checkout` will a apply the changes to the .htaccess files. `git clean` is optional, it's here to remove the unchecked changes
+    * [GitHub account](https://github.com/join)
+    * [Git](https://git-scm.com/downloads)
+    * A GitHub repository containing .htaccess-files (Apache) or redirect.conf-files (Nginx)
+    * A Linux server with [Apache](https://httpd.apache.org/) or [Nginx](https://www.nginx.com/) installed
 
 
-#### Pros and cons
+    ## Setup
 
-* Only uses standard unix tool that should be available on every webserver.
+    1. Clone the git repository (to where you will upload your PIDs) to the home folder on the webserver with the following command: `git clone -b  https:github.com/username/htaccess`
+    2. Go into your local repository folder with `cd ~/$repofolder`
+    3. Make a connection with the remote (online) repository by typing `git fetch --force origin`
 
-* Quick and dirty, dirty being the fact the crontab keeps sending requests to github even when nothing has changed in the repo.
+    ### Option 1: Apache setup
+
+    Before you start you will need enable http_proxy mod and restart your webserver by typing following commands in your terminal. ([More information](https://www.digitalocean.com/community/tutorials/how-to-rewrite-urls-with-mod_rewrite-for-apache-on-ubuntu-16-04)) 
+
+    `sudo a2enmod proxy
+    sudo a2enmod proxy_http
+    sudo systemctl restart apache2.service`
 
 
-## Nginx webserver
+    1. Create a working tree so that your files on GitHub automatically be placed in the `www`-folder of your webserver. Type `git --work-tree=/var/www/html checkout -f`
+    2. Create a crontab rule.
+        * Open the crontab editor by executing `sudo crontab -e` in the terminal
+        * Next, add the line `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` to hourly pull the GitHub repository where your PIDs are stored. This will pull possible changes every hour from the remote repository and put the files in `/var/www/`.
+        * `Git fetch` will get the changes from the server, `git checkout` will apply the changes to the .htaccess files. `git clean` is optional, we use it to remove the unchecked changes
 
-### Requirements
 
-* [GitHub account](https://github.com/join)
-* [Git](https://git-scm.com/downloads)
-* Access to an Nginx webserver.
-* A nginx.conf file from the Culturize application. (option nginx)
 
-1. Clone the git repository (where you will upload your PIDs) to the home folder on the webserver with the following command: `clone -b  https:github.com/username/htaccess`
-2. Go into your local repository folder with `cd ~/$repofolder`
-4. Make a connection with the remote (online) repository by typing `git fetch --force origin`.
-5. Create a working tree so that your files on GitHub automatically be placed in the folder of your choosing. In this case the folder needs to be in `/etc/nginx`.
-Type the following command `git --work-tree=/etc/nginx/culturize/ checkout -f`.
 
-6. We need to add this location to the exsisting nginx configuration. Open the configuration of the website you want the redirect to happen from `/etc/nginx/sites-enabled/domain.conf` and add this line to in server block `include /etc/nginx/culturize/one_nginx.conf;`.
 
-```
-server {
-    listen 80;
-    
-    server_name example.com;
-    
-    root /var/www/example.com;
-    index index.html;
-    
-    include /etc/nginx/culturize/one_nginx.conf;
-    
-    location / {
-        try_files $uri $uri/ =404;
-    }
-}
-```
+    ### Option 2: Nginx setup
 
-7. Create a crontab rule.
-    * open the crontab editor executing `sudo crontab -e` in the terminal.
-    * next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/etc/nginx/culturize checkout -f && /usr/bin/git --work-tree=/etc/nginx/culturize clean -fd && nginx -s reload`
-     This will pull possible changes every hour from the remote repository and put the files in `/etc/nginx/culturize/`.
-    * `Git fetch` will get download the changes from the server, `git checkout` will a apply the changes to the .htaccess files. `git clean` is optional, it's here to remove the unchecked changes. `&& nginx -s reload` will reload the nginx webserver, without interrupting already running services.
 
-#### Pros and cons
+    1. Create a working tree so that your files on GitHub automatically be placed in the folder of your choosing. In this case the folder needs to be in `/etc/nginx`.
+    Type the following command `git --work-tree=/etc/nginx/culturize/ checkout -f`.
+    2. We need to add this location to the exsisting nginx configuration. Open the configuration of the website you want the redirect to happen from `/etc/nginx/sites-enabled/domain.conf` and add this line to in server block `include /etc/nginx/culturize/one_nginx.conf;`.
 
-* Only uses standard unix tool that should be available on every webserver.
+        ```
+        server {
+            listen 80;
+            
+            server_name example.com;
+            
+            root /var/www/example.com;
+            index index.html;
+            
+            include /etc/nginx/culturize/one_nginx.conf;
+            
+            location / {
+                try_files $uri $uri/ =404;
+            }
+        }
+        ```
 
-* Quick and dirty, dirty being the fact the crontab keeps sending requests to github even when nothing has changed in the repo.
-
--->     
+    3. Create a crontab rule.
+        * open the crontab editor executing `sudo crontab -e` in the terminal.
+        * next, add the line t `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/etc/nginx/culturize checkout -f && /usr/bin/git --work-tree=/etc/nginx/culturize clean -fd && nginx -s reload` in the file in the terminal to hourly pull the GitHub repository where your PIDs are stored. This will pull possible changes every hour from the remote repository and put the files in `/etc/nginx/culturize/`.
+            * `git fetch` will download the changes from the server.
+            * `git checkout -f` This is used to throw away local changes.
+            * `git clean` is optional, we use it to remove the unchecked changes. [more informatoin](https://git-scm.com/docs/git-clean)
+            * `&& nginx -s reload` will reload the nginx webserver, without interrupting already running services. This is to load in the new configuration files.
