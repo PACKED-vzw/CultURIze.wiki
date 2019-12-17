@@ -25,7 +25,7 @@ optional arguments:
 ```
 #### Examples
 
-Converting a CultURIze-demo.csv file to an nginx redirect configuration file called "demo.conf".
+Converting a CultURIze-demo.csv file to an nginx redirect configuration file called "nginx_redirect.conf".
 
 `python culturize.py -t nginx -d /home/lode/Desktop/pythoncript/demo.conf /home/lode/Documents/ize/cultURIze-Demo.csv` 
 
