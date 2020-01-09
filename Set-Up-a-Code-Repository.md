@@ -6,7 +6,7 @@ Read more about repositories on [GitHub Help](https://help.github.com/en/github/
 
 To set up a code repository on GitHub, you’ll need to [create an account at Github](https://github.com/join).
 
-## 2. Create an organization for your organization on GitHub
+## 2. Create an account for your organization on GitHub
 
 An Organization account is a shared account where multiple members can contribute to shared project folders. Using an organization account makes it clear for others that your PIDs are managed by your organization, and not by you in person. When you leave the organization or get a new position, you do not need to keep on managing the PID repository. If you delete your GitHub account, all the PIDs will be lost, which is not the case when the repository is owned by an organization. [More about organizations on GitHub Help](https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/about-organizations).
 
