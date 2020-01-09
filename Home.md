@@ -15,7 +15,7 @@ CultURIze is a [four-step process](CultURIze-Idea) to create a persistent URI fo
 1. record the persistent URI and the corresponding webresource in a spreadsheet,
 2. turn the spreadsheet into a server configuration file with the help of the cultURIze app,
 3. upload the file to a code sharing repository (for example your own Github repository),
-4. connect your webserver to the GitHub repository to periodically activate the persistent URI's.
+4. connect your webserver to the GitHub repository to activate and periodically update the persistent URI's.
 
 Depending on the IT-resources available, collection administrators may choose to execute the full process themselves or hire an external expert to cover one or more steps.
 
