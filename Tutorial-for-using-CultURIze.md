@@ -2,7 +2,7 @@
 
 ## Introduction
 
-CultURIze is a tool for museum administrators to gather and share information about their collection in a sustainable way. With CultURIze, museum administrators can identify each piece of their collection on the web. This way they can share information about objects with their community. This tool is useful for administrators of small or medium heritage collections.
+CultURIze is a tool for administrators of a cultural heritage collections to gather and share information about their collection in a sustainable way. With CultURIze, museum administrators can identify each piece of their collection on the web. This way they can share information about objects with their community. This tool is useful for administrators of small or medium heritage collections.
 
 ## Preconditions
 
