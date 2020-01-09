@@ -26,8 +26,8 @@ A domain (name) is a name in the Domain Name System (DNS) that is used by comput
 
 Examples:
 
-* `https://packed.be/nieuws`: `packed.be` is the domain of the URL
-* `http://datahub.vlaamsekunstcollectie.be`: `datahub` is a subdomain of the `vlaamsekunstcollectie.be`-domain
+* In the URL `https://packed.be/nieuws` the part `packed.be` is the domain of the URL
+* In the URL `http://datahub.vlaamsekunstcollectie.be` the part `vlaamsekunstcollectie.be` is the domain and the part `datahub` is the subdomain of the `vlaamsekunstcollectie.be`-domain
 
 ### Concept (optional)
 
