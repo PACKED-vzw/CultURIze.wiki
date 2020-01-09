@@ -17,7 +17,7 @@ In the CSV-file users maintain the link between PID’s and URL’s, this create
 * URL
 * Enabled (optional)
 
-More columns can be added but will be ignored by the culturize application. The CSV-file will mostly beedited by personnel of the museum itself, they can use a trusted environment to modify the CSV and keep the URL's to which the persistent URI’s redirect up to date.
+More columns can be added but will be ignored by the culturize application. The CSV-file will mostly be edited by personnel of the museum itself, they can use a trusted environment to modify the CSV and keep the URL's to which the persistent URI’s redirect up to date.
 
 ## 2. CultURIze tool
 
