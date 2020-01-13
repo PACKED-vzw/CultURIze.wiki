@@ -24,9 +24,7 @@ For now we support nginx and apache webservers through automated solutions like 
 
 Go to the README of the [CultURIze-Back-End-Docker repository](https://github.com/username/CultURIze-Back-End-Docker) for installation and configuration instructions.
 
-## Unix + git + crontab
-
-_(Documentation under construction and prone to change)_
+## Unix + git + crontab ([Culturize & Crontab](https://github.com/PACKED-vzw/CultURIze/wiki/Configuring-your-webserver))
 
 ### Pros & Cons
 
@@ -46,13 +44,3 @@ _(Documentation under construction and prone to change)_
 * A [GitHub account](https://github.com/join)
 * [Git](https://git-scm.com/downloads)
 * Apache or Nginx web server
-
-### Configuration
-
-1. Clone the git repository (where you will upload your PIDs) to the home folder on the webserver with the following command: `clone -b  https:github.com/username/htaccess`
-2. Go into your local repository folder with `cd ~/$repofolder`
-3. Make a connection with the remote (online) repository by typing `git fetch --force origin`
-4. Create a working tree so that your files on GitHub automatically be placed in the `www`-folder of your webserver. Type `git --work-tree=/var/www/html checkout -f`
-5. Set up a crontab rule. This will at a specified interval pull the changes on GitHub into your local folder and place it on the folder of your webserver. You'll do this by creating crontab rules that will periodically be executed by the server.
-    * create a crontab rule by typing `sudo crontab -e` in the terminal
-    * next, add this line to hourly pull the GitHub repository where your PIDs are stored: `0 */1 * * * cd $repofolder/$repofolder.git/ && /usr/bin/git fetch --force origin master:master && /usr/bin/git --work-tree=/var/www/html checkout -f && /usr/bin/git --work-tree=/var/www/html clean -fd` This will pull possible changes every hour from the remote repository and put the files in `/var/www/`.  (to do: meer uitleg over de crontab en uitleg wat dat commando nu precies betekent, maw HOE zie je dat bovenstaande ieder uur uitgevoerd wordt? (en waarom werd niet voor het eenvoudigere @hourly, @daily, @weekly, etc. gekozen?)
