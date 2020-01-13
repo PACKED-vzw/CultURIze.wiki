@@ -44,3 +44,6 @@ Go to the README of the [CultURIze-Back-End-Docker repository](https://github.co
 * A [GitHub account](https://github.com/join)
 * [Git](https://git-scm.com/downloads)
 * Apache or Nginx web server
+
+### Configuration
+You can find the complete documentation for setting up automated configuration for Culturize with crontab on this page [Culturize & Crontab](https://github.com/PACKED-vzw/CultURIze/wiki/Culturize-&-Crontab)
