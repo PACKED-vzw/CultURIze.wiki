@@ -37,7 +37,7 @@ Go to the README of the [CultURIze-Back-End-Docker repository](https://github.co
 #### Cons
 
 * Quick and dirty, dirty being the fact the crontab keeps sending requests to GitHub even when nothing has changed in the repository
-* No live update of the PIDs
+* No "immediate" update of the PIDs
 
 ### Requirements
 
