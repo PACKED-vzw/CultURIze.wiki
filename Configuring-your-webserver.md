@@ -22,7 +22,7 @@ For now we support nginx and apache webservers through automated solutions like 
 
 ### Configuration
 
-Go to the README of the [CultURIze-Back-End-Docker repository](https://github.com/username/CultURIze-Back-End-Docker) for installation and configuration instructions.
+Go to the README of the ([CultURIze-Back-End-Docker repository](https://github.com/PACKED-vzw/CultURIze-Back-End-Docker)) for installation and configuration instructions.
 
 ## Unix + git + crontab ([Culturize & Crontab](https://github.com/PACKED-vzw/CultURIze/wiki/Configuring-your-webserver))
 
