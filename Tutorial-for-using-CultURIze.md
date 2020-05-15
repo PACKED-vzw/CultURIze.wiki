@@ -81,3 +81,7 @@ Once you click _Upload_, the upload process will start. A box will appear at the
 When the upload is finished, you should see in the GitHub repository a folder with the name of subdirectory and a .htaccess-file in the folder.
 
 ![.htaccess on GitHub](images/uploaded_github.png)
+
+### Uploading file without subfolder (Advanced)
+By default, uploading your server configuration without subdirectory is not allowed. This is to prevent overwriting your configuration files. 
+However if you understand the risks involved of uploading your configuration file without a subdirectory to GitHub and subsequently your web-server you can find an override option to this rule in the advanced settings.
