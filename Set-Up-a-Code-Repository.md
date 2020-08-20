@@ -45,6 +45,6 @@ When your organization account is created, you can create a shared folder to whi
   ![create repository](images/create_repository.png)
 * Congratulations! Your repository is created.
 
-![repository created](images/repository_created.png)
+![repository created](https://i.imgur.com/TC6ymBh.jpg)
 
 You can now use the URL of this repository in the CultURIze app. The URL of a GitHub repository has always following pattern: `https://github.com/{organization}/{repository}`, e.g. [https://github.com/packed-vzw/culturize_htaccess](https://github.com/packed-vzw/culturize_htaccess). Want to know more about creating repositories? Read the [GitHub Help page](https://help.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-new-repository).
