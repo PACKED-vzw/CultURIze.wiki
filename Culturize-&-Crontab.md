@@ -31,7 +31,7 @@ sudo systemctl restart apache2.service`
 
 1. Create a working tree so that your files on GitHub automatically be placed in the folder of your choosing. In this case the folder needs to be in `/etc/nginx`.
 Type the following command `git --work-tree=/etc/nginx/culturize/ checkout -f`.
-2. We need to add this location to the exsisting nginx configuration. Open the configuration of the website you want the redirect to happen from `/etc/nginx/sites-enabled/domain.conf` and add this line to in server block `include /etc/nginx/culturize/nginx_redirect.conf;`. If a sub directory was selected in CultURIze during the nginx configuration generation this will need to be reflected here e.g. `include /etc/nginx/culturize/<subdir>/nginx_redirect.conf;`
+2. We need to add this location to the exsisting nginx configuration. Open the configuration of the website you want the redirect to happen from `/etc/nginx/sites-enabled/domain.conf` and add this line to in server block `include /etc/nginx/culturize/nginx_redirect.conf;`. If a sub directory was selected in CultURIze during the nginx configuration generation this should also be configured here e.g. `include /etc/nginx/culturize/<subdir>/nginx_redirect.conf;`
 
     ```
     server {
