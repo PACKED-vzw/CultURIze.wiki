@@ -1,7 +1,7 @@
-**work-in-progress**
+Overview of sort of 'things' that are persistently identified via the cultURIze workflow
 
-: '''[/PACKED-vzw/CultURIze/wiki/Use-cases/Archives Archives]'''
-: '''[/PACKED-vzw/CultURIze/wiki/Use-cases/Museum-objects Museum objects]'''
-: '''[/PACKED-vzw/CultURIze/wiki/Use-cases/Authority-files Authority files]'''
+* [Archives](/PACKED-vzw/CultURIze/wiki/Use-cases/Archives)
+* [Museum objects](/PACKED-vzw/CultURIze/wiki/Use-cases/Museum-objects)
+* [Authority files](/PACKED-vzw/CultURIze/wiki/Use-cases/Authority-files)
 
 
