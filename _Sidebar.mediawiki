@@ -3,7 +3,7 @@
 : '''[/PACKED-vzw/CultURIze/wiki/About-CultURIze About]'''
 : '''[/PACKED-vzw/CultURIze/wiki/CultURIze-Audience Audience]'''
 : '''[/PACKED-vzw/CultURIze/wiki/CultURIze-Idea Idea]'''
-: '''[/PACKED-vzw/CultURIze/wiki/Use-cases Use-cases]'''
+: '''[/PACKED-vzw/CultURIze/wiki/Use-cases Use cases]'''
 ====Tutorials====
 : '''[/PACKED-vzw/CultURIze/wiki/Define-a-Persistent-URI-Scheme 1. Defining a Persistent URI Scheme]'''
 : '''[/PACKED-vzw/CultURIze/wiki/Create-a-Spreadsheet 2. Creating a Spreadsheet]'''
