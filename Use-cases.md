@@ -11,11 +11,10 @@
 ## MuZEE
 
 ## Art in Flanders
+(images)
 
 # Authority file
 
 ## ADVN
-
-# Images
 
 
