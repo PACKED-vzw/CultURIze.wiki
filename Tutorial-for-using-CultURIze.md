@@ -41,17 +41,17 @@ Paste your token into the textfield saying _Enter access token_ and sign in.
 
 When you are signed in, you will see a form that you need to complete. Fill out the required fields.
 
-![CultURIze empty fields](images/empty_fields.png)
+![CultURIze empty fields](images/new_empty_fields.jpg)
 
 #### CSV
 
 Choose the CSV - or enter the path of the CSV - that should be converted into a server configuration file.
 
-#### Subdirectory (optional)
+#### Subdirectory (adviced)
 
 The subdirectory is the folder on the GitHub repository to which the server configuration file will be pushed. The subdirectory appears in the persistent URI like this: `http://domainnameofserver/subdirectory/documenttype/PID`. You can also create a sub-subdirectory by separating the two directories with a "/". The persistent URI will then look like the following: `http://domainnameofserver/subdirectory/subsubdirectory/documenttype/PID`.
 
-CultURIze turns a CSV into a file with _.htaccess_ as filename. If you define persistent URI’s in different CSV-files, then it is important to enter a subdirectory. Otherwise, all your previously uploaded CSV files will be overwritten.
+CultURIze turns a CSV into a file with _.htaccess_ or `nginx_redirect.conf` as filename. If you define persistent URI’s in different CSV-files, then it is important to enter a subdirectory. Otherwise, all your previously uploaded CSV files will be overwritten. Because this would overwrite information the field is mandatory by default, but in the advanced settings you can select to not work with a subdirectory.
 
 Notation rules for a subdirectory:
 
@@ -62,21 +62,33 @@ Notation rules for a subdirectory:
 
 #### Upload to
 
-Enter in this field the URL of the GitHub repository to which the htaccess-file should be pushed. The URL of a GitHub repository has always following pattern: `https://github.com/{name}/{repository}`, e.g. [https://github.com/PACKED-vzw/culturize_htaccess](https://github.com/PACKED-vzw/culturize_htaccess).
+Enter in this field the URL of the GitHub repository to which the htaccess-file or nginx redirect configuration should be pushed. The URL of a GitHub repository has always following pattern: `https://github.com/{name}/{repository}`, e.g. [https://github.com/PACKED-vzw/culturize_htaccess](https://github.com/PACKED-vzw/culturize_htaccess).
 
 Read more about repositories in [our tutorial about setting up a code repository](Set-Up-a-Code-Repository).
 
-![CultURIze required fields](images/required_fields.png)
+#### Webserver
+
+Specify for which webserver, Apache or Nginx, you want CultURIze to create a configuration. If you use the CultURIze docker then always choose Apache here.
+
+![CultURIze required fields](images/new_required_fields.jpg)
 
 #### Advanced configurations (optional)
 
 If you are familiar with GitHub you can use advanced options, e.g. for testing purposes. You can access the advanced options by pushing the _Advanced_-button.
 
-### 4. Upload
+![CultURIze advanced fields](images/advanced_fields.jpg)
 
-Once you click _Upload_, the upload process will start. A box will appear at the bottom describing what’s happening. When your `.htaccess`-file is published, a message will tell you how many records were uploaded. If an error occurs, an error message will be shown instead.
+### 4. Validate
 
-![CultURIze uploaded](images/uploaded.png)
+You can validate the CSV file first before you publish the changes to GitHub. This will also check the accessibility of the specified URL's, as this will contact the corresponding servers to check if an URL is working this can take some time for long CSV files. During this check you can follow the process in a report.
+
+![CultURIze validation report](images/validation_report.jpg)
+
+### 5. Upload
+
+Once you click _Upload_, the conversion and upload process will start. A box will appear at the bottom describing what’s happening. When your `.htaccess`-file or `nginx-redirect.conf` file is published, a message will tell you how many records were uploaded. If an error occurs, an error message will be shown instead. A report of the conversion will also be written to the filesystem, in the same directory as the CSV file.
+
+![CultURIze uploaded](images/new_uploaded.png)
 
 When the upload is finished, you should see in the GitHub repository a folder with the name of subdirectory and a .htaccess-file in the folder.
 
