@@ -13,9 +13,9 @@ CultURIze is a tool for administrators of a cultural heritage collections to gat
 
 ## Usage
 
-The CultURIze tool is a desktop application that will convert CSV files containing links between PIDs and URLs into server configuration files (`.htaccess`). The files will be pushed to GitHub via the [GitHub API](https://developer.github.com/v3/).
+The CultURIze tool is a desktop application that will convert CSV files containing links between PIDs and URLs into server configuration files (`.htaccess` for Apache and `nginx_redirect.conf` for Nginx). The application will use the [GitHub API](https://developer.github.com/v3/) to gather information about the repository and will publish the changes to GitHub with `git`.
 
-The first time you use CultURIze, you must sign in. From then on, you can upload PIDs to your GitHub repository. As long as you do not log out or reset the app, you can continue to use CultURIze without having to log in; Even if you close the app and open it again.
+The first time you use CultURIze, you must sign in with a GitHub access token. From then on, you can upload PIDs to your GitHub repository. As long as you do not log out or reset the app, you can continue to use CultURIze without having to log in; Even if you close the app and open it again.
 
 You can skip step 1 and 2 if you already signed in once and didn’t log out.
 
