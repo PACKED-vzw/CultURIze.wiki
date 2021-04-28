@@ -80,13 +80,28 @@ If you are familiar with GitHub you can use advanced options, e.g. for testing p
 
 ### 4. Validate
 
-You can validate the CSV file first before you publish the changes to GitHub. This will also check the accessibility of the specified URL's, as this will contact the corresponding servers to check if an URL is working this can take some time for long CSV files. During this check you can follow the process in a report.
+You can validate the CSV file first before you publish the changes to GitHub. This will also check the accessibility of the specified URL's, as this will contact the corresponding servers to check if an URL is working this can take some time for long CSV files. During this check you can follow the process in a live report.
 
 ![CultURIze validation report](images/validation_report.jpg)
+
+Rows with an error in them will be marked as red in the report. The specific field with the error will have an extra red border. The checks are:
+- **enabled**: must be 1 or 0
+- **Document Type**:  can only contain lower letters, capitals, numbers, "-" and "_"
+- **PID**: can only contain lower letters, capitals, numbers, "-" and "_"
+- **URL**: must be a valid URL, no spaces allowed. This will be marked as invalid URL if the syntax is found to be wrong.
+
+The *Affected cells* column will show the cells of the original data file that contain the error. The *URL check* column will show the status of the URL checking:
+- A green check mark shows that the URL is reachable
+- An explanation mark means that the URL is not tested because the URL syntax was wrong
+- A disconnect symbol means that the URL is not reachable
+
+The count values at the top of the report represent the number of rows in the input data and the number of rows that contain an error.
 
 ### 5. Upload
 
 Once you click _Upload_, the conversion and upload process will start. A box will appear at the bottom describing what’s happening. When your `.htaccess`-file or `nginx-redirect.conf` file is published, a message will tell you how many records were uploaded. If an error occurs, an error message will be shown instead. A report of the conversion will also be written to the filesystem, in the same directory as the CSV file.
+
+The used count shown at the end of the conversion (or at the top of the saved report) are the total number of rows for which we generated a  persistent URL. This are all the rows that are both enabled and valid. For the rejected count the rows that are either disabled or have invalid syntax are used. These values differ from the validation report because a disabled row can have a perfectly valid syntax but these are not used for the conversion.
 
 ![CultURIze uploaded](images/new_uploaded.png)
 
